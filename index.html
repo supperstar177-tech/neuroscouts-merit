@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroScouts Merit Badges</title>
+<meta name="description" content="Earn NeuroScouts merit badges for real neurodivergent accomplishments: survived a phone call, asked for help, set a boundary. Collect them in your trophy case and unlock rewards.">
+<link rel="icon" id="fav">
+<meta name="theme-color" content="#2347D1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#home" aria-label="NeuroScouts Merit Badges home">
+      <img id="brandShield" alt="" width="40" height="45">
+      <span><b>NeuroScouts</b><small>Merit Badge Headquarters</small></span>
+    </a>
+    <div class="rankchip" id="rankChip" aria-live="polite"></div>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#home" data-v="home">Camp</a>
+    <a href="#book" data-v="book">Badge Book</a>
+    <a href="#dex" data-v="dex">Merit Dex</a>
+    <a href="#trophy" data-v="trophy">Trophy Case</a>
+    <a href="#certs" data-v="certs">Certificates</a>
+    <a href="#passport" data-v="passport">Passport</a>
+    <a href="#rewards" data-v="rewards">Rewards</a>
+    <a href="#unlock" data-v="unlock">Unlock a Pack</a>
+    <a href="#settings" data-v="settings">My Sash</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="foot">
+  <p>Self-awarding is official. You were there, you know what it took.</p>
+  <p><a href="https://neuroscouts.org">NeuroScouts Shop</a> · <a href="https://troop.neuroscouts.org">The Troop</a> · <a href="https://gear.neuroscouts.org">The Gear Shed</a></p>
+  <p class="tiny">© 2026 Alora Young &amp; NeuroScouts. Your badges are saved on this device only. Make a backup code in My Sash.</p>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-card" id="modalCard"></div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="badges.js"></script>
+<script src="pixels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
