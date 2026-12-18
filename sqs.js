@@ -4,7 +4,7 @@
 window.SQS = {
   /* One Troop Pass code unlocks every monthly mission pack that has been released (no `opens` date, or opens <= today).
      It never changes, so there is nothing to post each month. Sold as a $3/month subscription on neuroscouts.org. */
-  passHash: "5db42abc36bdfbe64d15908d8a25a1eeb0e7b85977dc9842f9de23dda6fa3d5f",
+  passHash: "d37e69694b0559890972768a739a1441b443636756f3e6d8981b9d4e98b3a608",
   passUrl: "https://neuroscouts.org/products/side-quest-scouts-troop-pass",
   /* Zoom registration link for Side Quest Night. Leave "" to show the email fallback instead. */
   nightSignup: "",
