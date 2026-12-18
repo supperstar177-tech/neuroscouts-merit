@@ -273,7 +273,7 @@ V.rewards = () => {
     const ok=n>=r.at;
     return `<div class="reward ${ok?'':'locked'}"><div class="need">${ok?'UNLOCKED':'AT '+r.at+' MERITS'}</div>
       <h3 style="margin-top:8px">${esc(r.name)}</h3><p>${esc(r.detail)}</p>
-      ${ok? (r.code? `<span class="code">${esc(r.code)}</span><button class="btn ghost" data-copy="${esc(r.code)}">Copy</button><p class="tiny"><a href="${esc(r.link)}" target="_blank" rel="noopener">Use it at the NeuroScouts shop</a></p>`
+      ${ok? (r.code? `<span class="code">${esc(r.code)}</span><button class="btn ghost" data-copy="${esc(r.code)}">Copy</button><p class="tiny"><a href="${esc(r.link)}" target="_blank" rel="noopener">Tap here and the code applies itself at the shop</a></p>`
             : r.link==='#print-sash' ? `<button class="btn" id="printSash">Print my sash</button>` : `<a class="btn" href="${esc(r.link)}" target="_blank" rel="noopener">Claim it</a>`)
           : `<p class="tiny">${r.at-n} more to go.</p>`}
     </div>`;}).join('')}</div>`;
