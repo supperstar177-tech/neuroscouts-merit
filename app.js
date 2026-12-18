@@ -411,9 +411,10 @@ V.quest = () => {
     <h2>Join the Troop</h2><div class="rewards">
       <div class="reward"><div class="need">FREE</div><h3 style="margin-top:8px">Scout</h3><p>The whole game on this site, Side Quest Night every month, and the monthly experiments and challenge.</p></div>
       <div class="reward"><div class="need">$3 / MONTH</div><h3 style="margin-top:8px">Troop Pass</h3><p>One code that opens every monthly collectible badge pack, now and every month after. Enter it once and new packs just show up.</p></div>
-      <div class="reward"><div class="need">$3 ONCE</div><h3 style="margin-top:8px">Single pack</h3><p>Just want one month? Grab that month's pack by itself. No subscription.</p></div>
-      <div class="reward"><div class="need">FREE SEAT</div><h3 style="margin-top:8px">Can't pay right now?</h3><p>Email alora2003@neuroscouts.org and you'll get the pass. Nobody has to explain why.</p></div></div>
-      <div class="row" style="margin-top:14px"><a class="btn" href="${esc(Q.passUrl)}" target="_blank" rel="noopener">Get the Troop Pass</a>${S.pass?'<span class="tiny"><b>Your Troop Pass is active on this device.</b></span>':'<span class="tiny muted">No streaks, no guilt, pause or cancel anytime.</span>'}</div>`;
+      <div class="reward"><div class="need">$8 / MONTH</div><h3 style="margin-top:8px">Quest Captain</h3><p>The Troop Pass, plus 10% off everything in the NeuroScouts shop while you're a member, and the members Discord.</p></div>
+      <div class="reward"><div class="need">$13 / MONTH</div><h3 style="margin-top:8px">Deck of the Month</h3><p>Everything in Quest Captain, plus a new Dopamine Farming deck in your app every month.</p></div></div>
+      <p class="tiny" style="margin-top:12px">Just want one month's badges? ${Q.missions[Q.missions.length-1].pack?`<a href="${esc(Q.missions[Q.missions.length-1].pack)}" target="_blank" rel="noopener">Grab that pack by itself for $3</a>, no subscription.`:''} Can't pay right now? Email alora2003@neuroscouts.org and you'll get the Troop Pass. Nobody has to explain why.</p>
+      <div class="row" style="margin-top:14px"><a class="btn" href="${esc(Q.passUrl)}" target="_blank" rel="noopener">Troop Pass</a><a class="btn ghost" href="https://neuroscouts.org/products/side-quest-scouts-quest-captain" target="_blank" rel="noopener">Quest Captain</a><a class="btn ghost" href="https://neuroscouts.org/products/side-quest-scouts-deck-of-the-month" target="_blank" rel="noopener">Deck of the Month</a>${S.pass?'<span class="tiny"><b>Your Troop Pass is active on this device.</b></span>':'<span class="tiny muted">No streaks, no guilt, pause or cancel anytime.</span>'}</div>`;
   }
   return h;
 };
