@@ -131,7 +131,7 @@ V.home = () => {
       <h1>Welcome to camp, Scout.</h1>
       <p class="lede">Merit badges for the stuff that actually takes courage. Survived a phone call. Asked for help. Abandoned a system that wasn't working. Brushed your teeth on a hard day.</p>
       <p>Award yourself a badge whenever you earn one. Collect them in your trophy case, fill your Passport with discoveries about your own brain, rank up, and unlock real rewards from the NeuroScouts shop.</p>
-      <div class="row"><a class="btn" href="#book">Open the Badge Book</a><a class="btn blue" href="#certs">Quick certificate</a></div>
+      <div class="row"><a class="btn" href="#quest">Play Side Quest Scouts</a><a class="btn blue" href="#book">Open the Badge Book</a><a class="btn ghost" href="#certs">Quick certificate</a></div>
     </div>
     <div class="hero-shields">${samples.map(b=>`<img src="${badgeImg(b)}" alt="${esc(b.n)}">`).join('')}</div>
   </section>
@@ -164,7 +164,7 @@ V.book = () => {
       <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(bk.name)}</h2><span class="tag ${bk.free?'free':open?'':'lock'}">${bk.free?'FREE':open?'UNLOCKED':sampler?sampler+' FREE TO TRY':'LOCKED'}</span></div>
       <p>${esc(bk.tag)}</p>
       ${!open&&sampler?`<p class="tiny"><b>Free sampler:</b> ${sampler} badges from this handbook are open to everyone. Unlock the rest with the full handbook.</p>`:''}
-      ${!open?`<p><a class="btn" href="${esc(bk.shop)}" target="_blank" rel="noopener">Get this handbook</a> <a class="btn ghost" href="#unlock">I have a code</a></p>`:''}
+      ${!open?`<p><a class="btn" href="${esc(bk.shop)}" target="_blank" rel="noopener">${bk.id.startsWith('mission')?'Get the code on Patreon':'Get this handbook'}</a> <a class="btn ghost" href="#unlock">I have a code</a></p>`:''}
       <details><summary><b>The rules of this handbook</b></summary>${(bk.rules||[]).map(r=>`<p><b>${esc(r[0])}.</b> ${esc(r[1])}</p>`).join('')}
         ${bk.milestones?`<p><b>Milestones:</b> ${bk.milestones.map(m=>esc(m[0]+' badges: '+m[1])).join(' \u00b7 ')}</p>`:''}</details>
     </div>
@@ -298,6 +298,7 @@ V.settings = () => `<h1>My Sash</h1>
     <label for="nm"><b>Scout name</b> (shows on your trophy case and certificates)</label>
     <div class="row" style="margin:6px 0 18px"><input type="text" id="nm" value="${esc(S.name)}" style="flex:1;min-width:180px"><button class="btn" id="saveName">Save</button></div>
     <label class="row" style="gap:8px"><input type="checkbox" id="dys" ${S.dys?'checked':''}> <b>Use the OpenDyslexic font</b></label>
+    <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="qConfetti" ${(S.q&&S.q.confetti===false)?'':'checked'}> <b>Confetti when I finish a card</b></label>
   </div>
   <h2>Backup code</h2>
   <div class="box" style="max-width:640px">
@@ -308,6 +309,129 @@ V.settings = () => `<h1>My Sash</h1>
     <textarea id="rs" placeholder="Paste a backup code here"></textarea>
     <div class="row" style="margin-top:8px"><button class="btn blue" id="restore">Restore</button></div>
   </div>`;
+
+/* ---------- SIDE QUEST SCOUTS ---------- */
+const Q = window.SQS;
+function qs(){ if(!S.q) S.q={cards:{}, holes:{}, log:[], wallet:0, spent:0, claimed:[], wild:{}, custom:[], tab:'board', stack:'body', confetti:true}; return S.q; }
+const dayKey = () => new Date().toISOString().slice(0,10);
+function weekNum(d=new Date()){ const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); const day=t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-day); const y=new Date(Date.UTC(t.getUTCFullYear(),0,1)); return t.getUTCFullYear()+'-'+Math.ceil(((t-y)/86400000+1)/7); }
+function hashStr(s){ let h=2166136261; for(const c of s){ h^=c.charCodeAt(0); h=Math.imul(h,16777619);} return h>>>0; }
+const isMultiplierDay = () => hashStr('sqs'+dayKey()) % 7 === 0;   // about one day a week, same for everyone
+const wildcard = () => Q.wildcards[hashStr('wild'+weekNum()) % Q.wildcards.length];
+const qStack = id => Q.stacks.find(s=>s.id===id) || Q.stacks[0];
+const totalCards = () => Object.values(qs().cards).reduce((a,b)=>a+b,0);
+const qTitle = () => { const n=totalCards(); let t=Q.titles[0]; Q.titles.forEach(x=>{ if(n>=x.at) t=x; }); return t; };
+const qLevel = id => { const n=qs().cards[id]||0; let t=Q.levels[0]; Q.levels.forEach(x=>{ if(n>=x.at) t=x; }); return t; };
+const walletBal = () => qs().wallet - qs().spent;
+
+let troop=null, troopPending=0, troopTimer=null;
+function troopFetch(){ fetch('/api/troop.php',{cache:'no-store'}).then(r=>r.json()).then(j=>{ troop=j; if((location.hash||'')==='#quest') { const el=$('#troopBar'); if(el) route(); } }).catch(()=>{}); }
+function troopAdd(n){ troopPending+=n; clearTimeout(troopTimer); troopTimer=setTimeout(()=>{ let send=troopPending; troopPending=0;
+  const go=()=>{ if(send<=0) return; const k=Math.min(5,send); send-=k;
+    fetch('/api/troop.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:k})}).then(r=>r.ok?r.json():null).then(j=>{ if(j) troop=j; go(); }).catch(()=>{}); };
+  go(); }, 1500); }
+
+function qPunch(label){
+  const q=qs(), st=q.stack, mult=isMultiplierDay()?2:1, H=Q.holesPerCard;
+  let finished=0;
+  for(let i=0;i<mult;i++){ q.holes[st]=(q.holes[st]||0)+1; if(q.holes[st]>=H){ q.holes[st]=0; q.cards[st]=(q.cards[st]||0)+1; finished++; } }
+  q.wallet+=mult; q.log.push({s:st,t:Date.now(),l:label||'',m:mult}); if(q.log.length>300) q.log.shift();
+  const beforeTitle=qTitle().name; save(); troopAdd(mult);
+  if(finished){ if(q.confetti!==false) confetti(); const nt=qTitle().name; toast(nt!==beforeTitle?`NEW TITLE: ${nt}`:`Card complete! ${qStack(st).name} card #${q.cards[st]}`); }
+  else toast(mult>1?`Double punch day! +2`:`Punch! ${label?label:''}`);
+  route();
+}
+function qUndo(){
+  const q=qs(), last=[...q.log].reverse().find(x=>x.s===q.stack); if(!last){ toast('Nothing to undo on this card.'); return; }
+  if(!confirm('Take back your last punch on this card?')) return;
+  q.log.splice(q.log.lastIndexOf(last),1);
+  for(let i=0;i<last.m;i++){ if((q.holes[last.s]||0)>0) q.holes[last.s]--; else if((q.cards[last.s]||0)>0){ q.cards[last.s]--; q.holes[last.s]=Q.holesPerCard-1; } }
+  q.wallet=Math.max(q.spent,q.wallet-last.m); save(); route();
+}
+
+V.quest = () => {
+  const q=qs(), tab=q.tab||'board';
+  if(!troop) troopFetch();
+  const tabs=[['board','Quest Board'],['rewards','Reward Deck'],['mission','Monthly Mission'],['troop','The Troop']];
+  let h=`<div class="sqs-hero"><img class="px" src="${P.shieldURI('#E8B021','foot')}" width="62" height="70" alt="">
+    <div><div class="pixel" style="font-size:10px;color:var(--mustard)">NEUROSCOUTS PRESENTS</div><h1 style="margin:.2em 0">Side Quest Scouts</h1>
+    <p style="margin:0">Punch cards for the small brave stuff. No streaks, no guilt, pause anytime. Every punch also counts toward the whole Troop's monthly goal.</p></div>
+    <div class="sqs-title"><span class="pixel">YOUR TITLE</span><b>${esc(qTitle().name)}</b><span>${totalCards()} cards finished</span></div></div>
+    ${isMultiplierDay()?'<div class="banner pixel">DOUBLE PUNCH DAY: every punch counts twice today</div>':''}
+    <div class="filters" role="group" aria-label="Side Quest Scouts sections">${tabs.map(([k,l])=>`<button class="chip ${tab===k?'on':''}" data-qtab="${k}">${l}</button>`).join('')}
+      <button class="chip mercy" id="mercyBtn">Need a break? Mercy card</button></div>`;
+  if(tab==='board'){
+    const st=qStack(q.stack), holes=q.holes[st.id]||0;
+    h+=`<div class="qgrid"><div>
+      <h2>Pick a stack</h2><div class="stacks">${Q.stacks.map(s=>`<button class="stackbtn ${s.id===st.id?'on':''}" data-qstack="${s.id}" style="--c:${s.color}">
+        <img class="px" src="${P.shieldURI(s.color,s.icon)}" width="34" height="38" alt=""><span><b>${esc(s.name)}</b><small>${esc(qLevel(s.id).name)} · ${q.cards[s.id]||0} cards</small></span></button>`).join('')}</div>
+      <div class="box wild"><span class="pixel">THIS WEEK'S WILDCARD</span><p>${esc(wildcard())}</p>
+        ${q.wild[weekNum()]?'<p class="tiny"><b>Done this week. +3 punches banked.</b></p>':'<button class="btn" id="wildBtn">I did it (+3 punches)</button>'}</div>
+    </div><div>
+      <div class="punchcard" style="--c:${st.color}"><div class="pc-head"><img class="px" src="${P.shieldURI(st.color,st.icon)}" width="44" height="50" alt=""><div><span class="pixel">${esc(st.name.toUpperCase())} CARD #${(q.cards[st.id]||0)+1}</span><b>${holes} of ${Q.holesPerCard} punched</b></div></div>
+        <div class="holes big">${Array.from({length:Q.holesPerCard},(_,i)=>`<span class="hole ${i<holes?'on':''}"></span>`).join('')}</div>
+        <p class="tiny">Tap what you did, or punch for anything that counted to you.</p>
+        <div class="presets">${st.presets.map(p=>`<button class="chip" data-qpunch="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+        <div class="row" style="margin-top:12px"><button class="btn" data-qpunch="">Punch it</button><button class="btn ghost" id="qUndo">Undo last punch</button></div>
+      </div>
+      <div class="box" style="margin-top:16px"><span class="pixel">SURPRISE ME</span><p id="sqText">${esc(q.sq||'Tap the button for a random side quest.')}</p>
+        <div class="row"><button class="btn blue" id="sqBtn">Draw a side quest</button>${q.sq?'<button class="btn ghost" id="sqDone">Did it, punch it</button>':''}</div></div>
+    </div></div>`;
+  }
+  if(tab==='rewards'){
+    const bal=walletBal(), aff=q.affOnly!==false;
+    const pool=[...Q.rewards,...q.custom].filter(r=>!aff||r.cost<=bal);
+    h+=`<div class="qgrid"><div><div class="box"><span class="pixel">PUNCH WALLET</span><div class="wallet">${bal}</div><p class="tiny">Every punch adds one. Spend them on rewards you pick for yourself.</p></div>
+      <div class="box" style="margin-top:16px"><span class="pixel">REWARD DECK</span><p>${esc(q.draw?q.draw.text+' ('+q.draw.cost+' punches)':'Draw a card to see what you could treat yourself to.')}</p>
+        <label class="row" style="gap:8px;margin-bottom:10px"><input type="checkbox" id="affOnly" ${aff?'checked':''}> Only draw what I can afford</label>
+        <div class="row"><button class="btn" id="drawReward" ${pool.length?'':'disabled'}>Draw a reward</button>${q.draw?`<button class="btn ghost" id="claimReward" ${bal<q.draw.cost?'disabled':''}>Claim it</button>`:''}</div></div></div>
+      <div><h2>Rewards</h2>${[...Q.rewards,...q.custom].sort((a,b)=>a.cost-b.cost).map(r=>`<div class="reward ${bal<r.cost?'locked':''}" style="padding:10px 14px;margin-bottom:8px"><b>${r.cost}</b> · ${esc(r.text)} ${r.mine?`<button class="chip" data-delrew="${esc(r.text)}">remove</button>`:''}</div>`).join('')}
+      <div class="row" style="margin-top:10px"><input type="text" id="newRew" placeholder="Add your own reward" style="flex:1;min-width:160px"><input type="text" id="newCost" placeholder="cost" style="width:80px"><button class="btn ghost" id="addRew">Add</button></div>
+      ${q.claimed.length?`<h3 style="margin-top:16px">Claimed</h3><p class="tiny">${q.claimed.slice(-8).reverse().map(c=>esc(c)).join(' · ')}</p>`:''}</div></div>`;
+  }
+  if(tab==='mission'){
+    const m=Q.missions[Q.missions.length-1], open=packOpen(m.book);
+    h+=`<div class="box"><span class="pixel">MONTHLY MISSION · ${esc(m.month.toUpperCase())}</span><h2 style="margin-top:8px">${esc(m.title)}</h2><p><b>The skill:</b> ${esc(m.skill)}</p>
+      <h3>Three experiments</h3>${m.experiments.map(x=>`<p><b>${esc(x.name)}.</b> ${esc(x.how)}</p>`).join('')}
+      <h3>Community challenge</h3><p>${esc(m.challenge)}</p>
+      <div class="row">${open?`<a class="btn" href="#book" data-f="book" data-v="${m.book}">See this month's badges</a>`:`<a class="btn" href="${esc(Q.patreon)}" target="_blank" rel="noopener">Get this month's badge code on Patreon</a><a class="btn ghost" href="#unlock">I have the code</a>`}</div>
+      <p class="tiny muted" style="margin-top:10px">The experiments and challenge are free for everyone. Members get the collectible badge pack for the month.</p></div>`;
+  }
+  if(tab==='troop'){
+    const t=troop, pct=t?Math.min(100,Math.round(t.monthTotal/t.goal*100)):0;
+    h+=`<div class="box" id="troopBar"><span class="pixel">THE TROOP THIS MONTH</span>
+      <div class="ladder" style="margin:14px 0 8px"><div class="fill" style="width:${pct}%"></div></div>
+      <p><b>${t?t.monthTotal.toLocaleString():'...'}</b> of ${t?t.goal.toLocaleString():'2,000'} punches by Side Quest Scouts everywhere. ${t?`(${t.allTime.toLocaleString()} all time)`:''}</p>
+      <p class="tiny muted">Anonymous on purpose: the counter only knows numbers. No names, no profiles, nothing you write ever leaves your device.</p></div>
+    <h2>Side Quest Night</h2><div class="box"><p>Once a month we get on a call, everybody draws a side quest, and we do them at the same time with cameras optional. Before we hang up, everyone sends one message to someone in their orbit while the room is still on.</p>
+      <p><b>It is free.</b> Join the free tier on Patreon and the link comes to you, so it never sits on a public page.</p>
+      <a class="btn" href="${esc(Q.patreon)}" target="_blank" rel="noopener">Get the Side Quest Night link</a></div>
+    <h2>Join the Troop</h2><div class="rewards">
+      <div class="reward"><div class="need">FREE</div><h3 style="margin-top:8px">Scout</h3><p>Side Quest Night every month, the game on this site, the monthly experiments and challenge.</p></div>
+      <div class="reward"><div class="need">$3 / MONTH</div><h3 style="margin-top:8px">Side Quester</h3><p>Everything free, plus the monthly collectible badge pack code and the Side Quest Night recordings.</p></div>
+      <div class="reward"><div class="need">$8 / MONTH</div><h3 style="margin-top:8px">Quest Captain</h3><p>Everything above, plus the printable mission kit and your Scout name on the monthly Troop scroll.</p></div>
+      <div class="reward"><div class="need">PAY IT FORWARD</div><h3 style="margin-top:8px">Sponsor a Scout</h3><p>Cover a membership for a scout who can't pay right now. Nobody has to explain why.</p></div></div>
+      <div class="row" style="margin-top:14px"><a class="btn" href="${esc(Q.patreon)}" target="_blank" rel="noopener">Join on Patreon</a><span class="tiny muted">No streaks, no guilt, pause or cancel anytime.</span></div>`;
+  }
+  return h;
+};
+
+document.addEventListener('click', e=>{
+  const t=e.target.closest('button, a'); if(!t) return; const q=qs();
+  if(t.dataset.qtab){ q.tab=t.dataset.qtab; save(); route(); return; }
+  if(t.dataset.qstack){ q.stack=t.dataset.qstack; save(); route(); return; }
+  if(t.dataset.qpunch!==undefined){ qPunch(t.dataset.qpunch); return; }
+  if(t.id==='qUndo'){ qUndo(); return; }
+  if(t.id==='mercyBtn'){ openModal(`<h2>Mercy card</h2><p style="font-size:19px;text-align:center;margin:18px 0">${esc(Q.mercy[Math.floor(Math.random()*Q.mercy.length)])}</p><p class="tiny muted" style="text-align:center">Drawing mercy never costs you a punch.</p><div class="row" style="justify-content:center"><button class="btn" onclick="document.getElementById('modal').hidden=true">Okay</button></div>`); return; }
+  if(t.id==='wildBtn'){ q.wild[weekNum()]=1; q.wallet+=3; save(); troopAdd(3); if(q.confetti!==false) confetti(); toast('Wildcard done! +3 punches'); route(); return; }
+  if(t.id==='sqBtn'){ q.sq=Q.sideQuests[Math.floor(Math.random()*Q.sideQuests.length)]; save(); route(); return; }
+  if(t.id==='sqDone'){ const l=q.sq; q.sq=''; qPunch(l); return; }
+  if(t.id==='drawReward'){ const bal=walletBal(), aff=q.affOnly!==false; const pool=[...Q.rewards,...q.custom].filter(r=>!aff||r.cost<=bal); if(pool.length){ q.draw=pool[Math.floor(Math.random()*pool.length)]; save(); route(); } return; }
+  if(t.id==='claimReward'){ if(q.draw && walletBal()>=q.draw.cost){ q.spent+=q.draw.cost; q.claimed.push(q.draw.text); q.draw=null; save(); if(q.confetti!==false) confetti(); toast('Reward claimed. Enjoy it, you earned it.'); route(); } return; }
+  if(t.id==='addRew'){ const tx=$('#newRew').value.trim(), c=parseInt($('#newCost').value,10); if(tx&&c>0){ q.custom.push({text:tx,cost:c,mine:true}); save(); route(); } else toast('Add a reward and a punch cost.'); return; }
+  if(t.dataset.delrew){ q.custom=q.custom.filter(r=>r.text!==t.dataset.delrew); save(); route(); return; }
+});
+document.addEventListener('change', e=>{ if(e.target.id==='affOnly'){ qs().affOnly=e.target.checked; save(); route(); } if(e.target.id==='qConfetti'){ qs().confetti=e.target.checked; save(); } });
 
 /* ---------- router ---------- */
 function route(){
