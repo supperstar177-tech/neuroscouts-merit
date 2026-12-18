@@ -7,7 +7,7 @@ const today = () => new Date().toISOString().slice(0,10);
 const nice = d => new Date(d+"T12:00:00").toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 
 /* ---------- state ---------- */
-function blank(){ return {earned:{}, certs:{}, passport:{}, unlocked:[], name:"", dys:false, claimed:{}}; }
+function blank(){ return {earned:{}, certs:{}, passport:{}, unlocked:[], pass:false, name:"", dys:false, claimed:{}}; }
 let S;
 try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)||"{}")); } catch(e){ S = blank(); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} renderChip(); }
@@ -16,7 +16,9 @@ const BOOK = {}; M.books.forEach(bk=>{ BOOK[bk.id]=bk; bk.T={}; bk.trails.forEac
 const BADGE = {}; M.badges.forEach((b,i)=>{ BADGE[b.id]=b; b.num=i+1; });
 const trailOf = b => (BOOK[b.b] && BOOK[b.b].T[b.t]) || {name:"Badge", color:"#2347D1", icon:"star"};
 const catOf = trailOf;
-const packOpen = id => !!(BOOK[id] && (BOOK[id].free || S.unlocked.includes(id)));
+const missionOf = id => (window.SQS && SQS.missions || []).find(m=>m.book===id);
+const passCovers = id => { const m=missionOf(id); return !!(S.pass && m && (!m.opens || m.opens<=today())); };
+const packOpen = id => !!(BOOK[id] && (BOOK[id].free || S.unlocked.includes(id) || passCovers(id)));
 const badgeOpen = b => !!b.f || packOpen(b.b);
 const isEarned = id => (S.earned[id]||[]).length>0;
 const badgeImg = (b, o) => P.shieldURI(trailOf(b).color, b.i || trailOf(b).icon, o);
@@ -164,7 +166,7 @@ V.book = () => {
       <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(bk.name)}</h2><span class="tag ${bk.free?'free':open?'':'lock'}">${bk.free?'FREE':open?'UNLOCKED':sampler?sampler+' FREE TO TRY':'LOCKED'}</span></div>
       <p>${esc(bk.tag)}</p>
       ${!open&&sampler?`<p class="tiny"><b>Free sampler:</b> ${sampler} badges from this handbook are open to everyone. Unlock the rest with the full handbook.</p>`:''}
-      ${!open?`<p><a class="btn" href="${esc(bk.shop)}" target="_blank" rel="noopener">${bk.id.startsWith('mission')?'Get the code on Patreon':'Get this handbook'}</a> <a class="btn ghost" href="#unlock">I have a code</a></p>`:''}
+      ${!open?`<p><a class="btn" href="${esc(bk.shop)}" target="_blank" rel="noopener">${bk.id.startsWith('mission')?'Get the Troop Pass':'Get this handbook'}</a> <a class="btn ghost" href="#unlock">I have a code</a></p>`:''}
       <details><summary><b>The rules of this handbook</b></summary>${(bk.rules||[]).map(r=>`<p><b>${esc(r[0])}.</b> ${esc(r[1])}</p>`).join('')}
         ${bk.milestones?`<p><b>Milestones:</b> ${bk.milestones.map(m=>esc(m[0]+' badges: '+m[1])).join(' \u00b7 ')}</p>`:''}</details>
     </div>
@@ -281,7 +283,7 @@ V.rewards = () => {
 
 V.unlock = () => `<h1>Unlock a Handbook</h1>
   <div class="box" style="max-width:560px">
-    <p>Bought a handbook from the NeuroScouts shop? Your unlock code is in your order email.</p>
+    <p>Bought a handbook, a monthly pack, or the Troop Pass from the NeuroScouts shop? Your code is in your order email.</p>
     <label for="code"><b>Unlock code</b></label>
     <div class="row" style="margin-top:6px"><input type="text" id="code" autocomplete="off" placeholder="your-code-here" style="flex:1;min-width:180px"><button class="btn" id="tryCode">Unlock</button></div>
     <p id="codeMsg" role="status"></p>
@@ -394,8 +396,8 @@ V.quest = () => {
     h+=`<div class="box"><span class="pixel">MONTHLY MISSION · ${esc(m.month.toUpperCase())}</span><h2 style="margin-top:8px">${esc(m.title)}</h2><p><b>The skill:</b> ${esc(m.skill)}</p>
       <h3>Three experiments</h3>${m.experiments.map(x=>`<p><b>${esc(x.name)}.</b> ${esc(x.how)}</p>`).join('')}
       <h3>Community challenge</h3><p>${esc(m.challenge)}</p>
-      <div class="row">${open?`<a class="btn" href="#book" data-f="book" data-v="${m.book}">See this month's badges</a>`:`<a class="btn" href="${esc(Q.patreon)}" target="_blank" rel="noopener">Get this month's badge code on Patreon</a><a class="btn ghost" href="#unlock">I have the code</a>`}</div>
-      <p class="tiny muted" style="margin-top:10px">The experiments and challenge are free for everyone. Members get the collectible badge pack for the month.</p></div>`;
+      <div class="row">${open?`<a class="btn" href="#book" data-f="book" data-v="${m.book}">See this month's badges</a>`:`<a class="btn" href="${esc(Q.passUrl)}" target="_blank" rel="noopener">Get the Troop Pass</a>${m.pack?`<a class="btn ghost" href="${esc(m.pack)}" target="_blank" rel="noopener">Just this month ($3)</a>`:''}<a class="btn ghost" href="#unlock">I have a code</a>`}</div>
+      <p class="tiny muted" style="margin-top:10px">The experiments and challenge are free for everyone. The Troop Pass opens every month's collectible badge pack, automatically.</p></div>`;
   }
   if(tab==='troop'){
     const t=troop, pct=t?Math.min(100,Math.round(t.monthTotal/t.goal*100)):0;
@@ -404,14 +406,14 @@ V.quest = () => {
       <p><b>${t?t.monthTotal.toLocaleString():'...'}</b> of ${t?t.goal.toLocaleString():'2,000'} punches by Side Quest Scouts everywhere. ${t?`(${t.allTime.toLocaleString()} all time)`:''}</p>
       <p class="tiny muted">Anonymous on purpose: the counter only knows numbers. No names, no profiles, nothing you write ever leaves your device.</p></div>
     <h2>Side Quest Night</h2><div class="box"><p>Once a month we get on a call, everybody draws a side quest, and we do them at the same time with cameras optional. Before we hang up, everyone sends one message to someone in their orbit while the room is still on.</p>
-      <p><b>It is free.</b> Join the free tier on Patreon and the link comes to you, so it never sits on a public page.</p>
-      <a class="btn" href="${esc(Q.patreon)}" target="_blank" rel="noopener">Get the Side Quest Night link</a></div>
+      <p><b>It is free.</b> Sign up and the link comes to your inbox, so it never sits on a public page.</p>
+      ${Q.nightSignup?`<a class="btn" href="${esc(Q.nightSignup)}" target="_blank" rel="noopener">Sign up for Side Quest Night</a>`:`<a class="btn" href="mailto:alora2003@neuroscouts.org?subject=Side%20Quest%20Night">Email me for the link</a>`}</div>
     <h2>Join the Troop</h2><div class="rewards">
-      <div class="reward"><div class="need">FREE</div><h3 style="margin-top:8px">Scout</h3><p>Side Quest Night every month, the game on this site, the monthly experiments and challenge.</p></div>
-      <div class="reward"><div class="need">$3 / MONTH</div><h3 style="margin-top:8px">Side Quester</h3><p>Everything free, plus the monthly collectible badge pack code and the Side Quest Night recordings.</p></div>
-      <div class="reward"><div class="need">$8 / MONTH</div><h3 style="margin-top:8px">Quest Captain</h3><p>Everything above, plus the printable mission kit and your Scout name on the monthly Troop scroll.</p></div>
-      <div class="reward"><div class="need">PAY IT FORWARD</div><h3 style="margin-top:8px">Sponsor a Scout</h3><p>Cover a membership for a scout who can't pay right now. Nobody has to explain why.</p></div></div>
-      <div class="row" style="margin-top:14px"><a class="btn" href="${esc(Q.patreon)}" target="_blank" rel="noopener">Join on Patreon</a><span class="tiny muted">No streaks, no guilt, pause or cancel anytime.</span></div>`;
+      <div class="reward"><div class="need">FREE</div><h3 style="margin-top:8px">Scout</h3><p>The whole game on this site, Side Quest Night every month, and the monthly experiments and challenge.</p></div>
+      <div class="reward"><div class="need">$3 / MONTH</div><h3 style="margin-top:8px">Troop Pass</h3><p>One code that opens every monthly collectible badge pack, now and every month after. Enter it once and new packs just show up.</p></div>
+      <div class="reward"><div class="need">$3 ONCE</div><h3 style="margin-top:8px">Single pack</h3><p>Just want one month? Grab that month's pack by itself. No subscription.</p></div>
+      <div class="reward"><div class="need">FREE SEAT</div><h3 style="margin-top:8px">Can't pay right now?</h3><p>Email alora2003@neuroscouts.org and you'll get the pass. Nobody has to explain why.</p></div></div>
+      <div class="row" style="margin-top:14px"><a class="btn" href="${esc(Q.passUrl)}" target="_blank" rel="noopener">Get the Troop Pass</a>${S.pass?'<span class="tiny"><b>Your Troop Pass is active on this device.</b></span>':'<span class="tiny muted">No streaks, no guilt, pause or cancel anytime.</span>'}</div>`;
   }
   return h;
 };
@@ -487,6 +489,8 @@ async function sha(s){ const b=await crypto.subtle.digest('SHA-256', new TextEnc
 async function tryCode(){
   const raw=$('#code').value.trim().toLowerCase(); if(!raw) return;
   const h=await sha(raw);
+  if(window.SQS && h===SQS.passHash){ S.pass=true; save(); confetti(); toast('Troop Pass active! Every monthly pack is yours.');
+    const m=SQS.missions.filter(x=>passCovers(x.book)).pop(); if(m){ bookFilter.book=m.book; location.hash='#book'; } else route(); return; }
   const hit=M.books.find(pk=>pk.codeHash===h);
   if(hit){ if(!S.unlocked.includes(hit.id)) S.unlocked.push(hit.id); save(); confetti(); toast(`Unlocked: ${hit.name}`); bookFilter.book=hit.id; location.hash='#book'; }
   else $('#codeMsg').textContent="That code didn't match a pack. Check for typos, or email alora2003@neuroscouts.org and we'll sort it out.";

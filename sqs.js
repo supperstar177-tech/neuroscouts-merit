@@ -2,7 +2,12 @@
    Everything here saves on the player's own device. The only thing that leaves the device
    is an anonymous +1 to the Troop counter (no names, no text). */
 window.SQS = {
-  patreon: "https://www.patreon.com/NeuroScouts",
+  /* One Troop Pass code unlocks every monthly mission pack that has been released (no `opens` date, or opens <= today).
+     It never changes, so there is nothing to post each month. Sold as a $3/month subscription on neuroscouts.org. */
+  passHash: "5db42abc36bdfbe64d15908d8a25a1eeb0e7b85977dc9842f9de23dda6fa3d5f",
+  passUrl: "https://neuroscouts.org/products/side-quest-scouts-troop-pass",
+  /* Zoom registration link for Side Quest Night. Leave "" to show the email fallback instead. */
+  nightSignup: "",
   holesPerCard: 10,
 
   stacks: [
@@ -76,9 +81,10 @@ window.SQS = {
     { cost:40, text:"A whole day off from the shoulds" }
   ],
 
-  /* Monthly missions. Each one unlocks a badge pack in the Badge Book with that month's code (shared in the patron-only Patreon post). */
+  /* Monthly missions. Each one has a badge pack in the Badge Book, opened by the Troop Pass or by that pack's own one-time code.
+     Add `opens:"YYYY-MM-DD"` to schedule a future month so the pass only unlocks it on that day. */
   missions: [
-    { id:"2027-01", book:"mission-2027-01", month:"January 2027", title:"Comeback Season",
+    { id:"2027-01", book:"mission-2027-01", pack:"https://neuroscouts.org/products/mission-01-comeback-season-badge-pack", month:"January 2027", title:"Comeback Season",
       skill:"Restarting without a fresh-start ritual. January loves a dramatic reinvention; this mission teaches the quieter skill of picking a dropped thing back up on a random Wednesday and letting that count.",
       experiments:[
         { name:"Restart Cost Audit", how:"Pick one habit you dropped. Write down every step it takes to restart it. Circle the step that feels heaviest and make it smaller." },
