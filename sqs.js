@@ -92,5 +92,14 @@ window.SQS = {
         { name:"Comeback Cue", how:"Choose one object to be your restart signal (a mug, a song, a sticky note). Every time you see it, do one punch of anything." }
       ],
       challenge:"The Troop's January goal is 2,000 punches between all of us. Every punch you log on Side Quest Scouts adds one to the count." }
+    ,
+    { id:"2027-02", book:"mission-2027-02", opens:"2027-02-01", pack:"https://neuroscouts.org/products/mission-02-soft-heart-hard-boundary-badge-pack", month:"February 2027", title:"Soft Heart, Hard Boundary",
+      skill:"Caring for people without abandoning yourself. February loves a grand gesture; this mission practices the small ones: asking, declining, repairing, and leaving when you need to.",
+      experiments:[
+        { name:"Delay Reply", how:"Wait one hour before saying yes to any request this week. Notice how many yeses survive the hour." },
+        { name:"Template Bank", how:"Write three no texts you can reuse. Send one when the moment comes, unedited." },
+        { name:"Energy Receipt", how:"After each social interaction, rate how you feel from 1 to 5. At the end of the week, look for the pattern." }
+      ],
+      challenge:"The Troop's February goal is 2,000 punches between all of us. Every punch you log on Side Quest Scouts adds one to the count." }
   ]
 };

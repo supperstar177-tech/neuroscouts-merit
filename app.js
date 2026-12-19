@@ -5,6 +5,10 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today = () => new Date().toISOString().slice(0,10);
 const nice = d => new Date(d+"T12:00:00").toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+/* Monthly missions with a future `opens` date stay hidden (mission, pack and badges) until that day. */
+(function(){ if(!window.SQS) return; const t=new Date(Date.now()-6*3600e3).toISOString().slice(0,10);
+  const fut=new Set(SQS.missions.filter(m=>m.opens && m.opens>t).map(m=>m.book)); if(!fut.size) return;
+  SQS.missions=SQS.missions.filter(m=>!fut.has(m.book)); M.books=M.books.filter(b=>!fut.has(b.id)); M.badges=M.badges.filter(b=>!fut.has(b.b)); })();
 
 /* ---------- state ---------- */
 function blank(){ return {earned:{}, certs:{}, passport:{}, unlocked:[], pass:false, name:"", dys:false, claimed:{}}; }
