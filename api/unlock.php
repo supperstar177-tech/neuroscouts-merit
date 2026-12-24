@@ -1,10 +1,10 @@
 <?php
-// Checks an unlock code. Codes and deck keys live in df-data, outside the public folder.
+// Checks an unlock code. Codes and deck keys live outside the public folder.
 header('Content-Type: application/json'); header('Cache-Control: no-store'); header('X-Content-Type-Options: nosniff');
 function out($a) { echo json_encode($a); exit; }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { http_response_code(405); out(['err' => 'post']); }
-$dir = dirname(__DIR__, 2) . '/df-data';
-$db = json_decode((string) @file_get_contents("$dir/codes.json"), true);
+$dir = preg_replace('#/public_html(/.*)?$#', '', __DIR__); // one level above the public folder
+$db = json_decode((string) @file_get_contents("$dir/df-codes.json"), true);
 define('DF', 1); $decks = require __DIR__ . '/decks.php';
 if (!$db || empty($db['master']) || !$decks) { http_response_code(503); out(['err' => 'down']); }
 $in = json_decode((string) file_get_contents('php://input', false, null, 0, 2000), true);
@@ -14,7 +14,7 @@ if ((isset($decks[$code]) && $code !== 'deckclub') || preg_match('/^deckclub\d{4
 $base = substr($code, 0, -6); $num = substr($code, -6);
 if (!preg_match('/\d{6}$/', $code) || !isset($decks[$base], $db['codes'][$base])) { usleep(300000); out(['err' => 'none']); }
 // Wrong numbers are counted per deck per day, so guessing would take years
-$f = @fopen("$dir/tries.json", 'c+'); if (!$f || !flock($f, LOCK_EX)) { http_response_code(503); out(['err' => 'down']); }
+$f = @fopen("$dir/df-tries.json", 'c+'); if (!$f || !flock($f, LOCK_EX)) { http_response_code(503); out(['err' => 'down']); }
 $t = json_decode((string) stream_get_contents($f), true); $day = gmdate('Y-m-d');
 if (!is_array($t) || ($t['day'] ?? '') !== $day) $t = ['day' => $day, 'n' => []];
 if (($t['n'][$base] ?? 0) >= 300) out(['err' => 'busy']);
