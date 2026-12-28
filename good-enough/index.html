@@ -1,0 +1,601 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Good Enough</title>
+<meta name="claude:search" content="Good Enough is a card game where players race to fix everyday problems with the lowest-effort solution that still works. It looks like a 2003 office desktop: a blue window with a rainbow word-art title, clip-art cards, a paint-program problem sheet, a taskbar and a bobby pin assistant named Bobbie Pinn. Play solo against a CPU rival who overdoes everything, or pass and play with up to four people. A lazy-genius strategy card game in an early-2000s clip-art style.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Good Enough, Home & Couch Edition 2003.
+   Hand-rolled. No frameworks were harmed. Several naps were taken. */
+:root{color-scheme:light;
+  --sky1:#1f63d6;--sky2:#9fd0ff;--hill:#4fae2e;--hill2:#2f8a1c;
+  --win:#ece9d8;--ink:#141414;--title1:#0a52d6;--title2:#3e8df5;
+  --paper:#fff;--line:#7f9db9;--gold:#ffd23f;--pink:#ff3d8b;--green:#1fa33a;--red:#d8262c;
+  --balloon:#ffffe1}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{color:var(--ink);font:16px/1.45 Tahoma,Verdana,"Segoe UI",sans-serif;overflow-x:clip;min-height:100vh;
+  background:var(--sky1) linear-gradient(180deg,var(--sky1) 0%,#4e93ec 45%,var(--sky2) 72%);
+  padding:max(18px,env(safe-area-inset-top,0px)) max(4vw,16px,env(safe-area-inset-right,0px)) calc(70px + env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-left,0px));position:relative}
+/* the hill. it is not THAT hill. it is a different, legally distinct hill */
+#hill{position:fixed;left:0;right:0;bottom:0;height:46vh;z-index:0;pointer-events:none}
+#hill svg{width:100%;height:100%;display:block}
+.cloud{position:fixed;z-index:0;pointer-events:none;opacity:.9}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px dashed var(--pink);outline-offset:2px}
+
+/* ===== the window ===== */
+.win{position:relative;z-index:1;max-width:1180px;margin:0 auto;background:var(--win);border:3px solid #0831d9;border-radius:9px 9px 4px 4px;box-shadow:4px 6px 0 rgba(0,0,40,.35)}
+.tbar{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;color:#fff;font-weight:bold;text-shadow:1px 1px 0 #0a246a;
+  background:linear-gradient(180deg,#3e8df5 0%,var(--title1) 18%,#0849c8 60%,#2a6be6 100%);border-radius:6px 6px 0 0}
+.tbar .ttl{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbtn{width:30px;height:28px;border:1px solid #fff;border-radius:4px;background:linear-gradient(180deg,#5c9bff,#1756d8);color:#fff;font-weight:bold;display:grid;place-items:center;font-size:14px;padding:0}
+.tbtn.x{background:linear-gradient(180deg,#f08a6c,#c63d1c)}
+.menu{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid #aca899;padding:0 4px;font-size:14px}
+.menu button{background:none;border:0;padding:0 10px;min-height:44px}
+.menu button:hover{background:#316ac5;color:#fff}
+.menu .sp{flex:1}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 10px;border-bottom:1px solid #aca899;background:linear-gradient(180deg,#f7f6ef,#e3e0cf);font-size:13px}
+.sponsor{margin-left:auto;font-style:italic;color:#555}
+.body{padding:clamp(12px,2.4vw,26px)}
+
+/* WordArt. the rainbow one. you know the one. */
+.wordart{font-family:Anton,Impact,"Arial Black",sans-serif;font-size:clamp(44px,8vw,92px);line-height:1;margin:4px 0 0;letter-spacing:1px;
+  background:linear-gradient(180deg,#ff2a6d 0%,#ff9f1c 28%,#ffe14d 46%,#3ad46b 64%,#2b8cff 82%,#8f3dff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:2px #1b1b55;filter:drop-shadow(5px 5px 0 rgba(0,0,0,.28));transform:skewY(-4deg) scaleX(1.04);transform-origin:left;display:inline-block;padding:0 6px 8px 2px}
+.sub{font-family:"Comic Neue","Comic Sans MS",cursive;font-weight:700;font-size:18px;margin:6px 0 0}
+
+.panel{background:var(--paper);border:2px solid var(--line);box-shadow:inset 1px 1px 0 #fff,2px 2px 0 rgba(0,0,0,.12);padding:14px}
+.legend{font-weight:bold;font-size:13px;color:#0b3a99;margin:0 0 6px}
+.btn{min-height:44px;padding:8px 16px;border:1px solid #003c74;border-radius:4px;background:linear-gradient(180deg,#fff,#ecebe6 60%,#d6d0c5);box-shadow:inset -1px -1px 0 #b8b2a6;font-weight:bold}
+.btn:hover:not(:disabled){box-shadow:inset 0 0 0 2px #f8b636}
+.btn:disabled{color:#9a968a;cursor:not-allowed}
+.btn.go{background:linear-gradient(180deg,#7ad86a,#2e9e2a);color:#fff;text-shadow:1px 1px 0 #145a10;border-color:#1b5e12}
+.btn.go:disabled{background:#c9c6ba;color:#8a877c;text-shadow:none}
+.btn.pink{background:linear-gradient(180deg,#ff9cc6,#ff3d8b);color:#fff;text-shadow:1px 1px 0 #8a0d42;border-color:#8a0d42}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== setup ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+.modes{display:grid;gap:12px}
+.mode{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);padding:12px;min-height:44px}
+.mode[aria-pressed=true]{border-color:#0a52d6;background:#dfeaff;box-shadow:inset 0 0 0 2px #0a52d6}
+.mode b{display:block;font-size:17px}
+.mode small{font-size:14px;color:#333}
+.names{display:grid;gap:8px;margin-top:10px}
+.names label{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:8px;font-size:14px}
+input[type=text]{font:16px Tahoma,sans-serif;min-height:44px;padding:6px 10px;border:2px inset #c8c4b5;background:#fff;width:100%}
+.stepper{display:flex;gap:6px;align-items:center}
+.stepper button{width:44px;height:44px}
+.howto summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:bold;color:#0b3a99}
+.howto ol{margin:6px 0 0;padding-left:22px}
+.howto li{margin:4px 0}
+.paint{background:#fff;border:2px solid #000;position:relative;overflow:hidden}
+
+/* ===== the needs (clip-art chips) ===== */
+.need{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 4px;border:1.5px solid #222;border-radius:14px;background:#fff;font-size:13px;font-weight:bold;white-space:nowrap}
+.need svg{width:22px;height:22px;flex:none}
+.need.ok{background:#c9f7c2}
+.need.no{background:#fff;border-style:dashed;color:#555}
+
+/* ===== play ===== */
+.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.day{display:flex;gap:4px;flex-wrap:wrap}
+.day span{min-width:42px;text-align:center;padding:4px 6px;border:1px solid #888;background:#fff;font-size:12px;font-weight:bold}
+.day span.now{background:var(--gold);border-color:#000}
+.day span.done{background:#d7d3c3;color:#555}
+.scores{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#fff;border:1px solid #888;padding:4px 10px;font-size:14px}
+.chip b{color:#0a52d6}
+.play{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:18px;align-items:start}
+.prob h2{font-family:"Comic Neue","Comic Sans MS",cursive;font-size:clamp(24px,3.4vw,34px);line-height:1.08;margin:6px 0 8px}
+.prob .flav{font-size:15px;color:#333;margin:0 0 10px}
+.prob .val{position:absolute;right:10px;top:10px;background:var(--gold);border:2px solid #000;border-radius:50%;width:62px;height:62px;display:grid;place-items:center;text-align:center;font-weight:bold;line-height:1;font-size:22px;transform:rotate(9deg)}
+.prob .val small{font-size:10px;display:block}
+.prob .tools{display:flex;gap:3px;margin:-14px -14px 10px;padding:4px;background:#ece9d8;border-bottom:1px solid #aaa}
+.prob .tools i{width:20px;height:20px;border:1px solid #999;background:#fff;display:block}
+.readout{margin-top:14px}
+.readout .big{font-size:30px;font-weight:bold;line-height:1}
+.readout .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.readout .grid2 div{background:#f3f2ec;border:1px solid #bbb;padding:8px}
+.readout .grid2 small{display:block;font-size:12px;color:#444}
+.pins{display:flex;gap:4px;align-items:center;font-size:13px}
+.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{position:relative;text-align:left;background:#fff;border:2px solid #222;border-radius:6px;padding:10px 10px 8px;min-height:150px;display:flex;flex-direction:column;gap:6px;box-shadow:3px 3px 0 #b9b4a2;transition:transform .12s}
+.card:hover{transform:translateY(-2px)}
+.card[aria-pressed=true]{background:#fff8c9;border-color:#0a52d6;box-shadow:0 0 0 3px #0a52d6,3px 3px 0 #b9b4a2;transform:translateY(-4px) rotate(-1deg)}
+.card .nm{font-weight:bold;font-size:15px;line-height:1.15;padding-right:34px}
+.card .q{font-size:12.5px;color:#444;font-family:"Comic Neue","Comic Sans MS",cursive;font-weight:700;flex:1}
+.card .eff{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;border:2px solid #000;display:grid;place-items:center;font-weight:bold;font-size:15px}
+.card .nd{display:flex;gap:4px;flex-wrap:wrap}
+.wob{display:inline-block;background:repeating-linear-gradient(-45deg,#ffd23f 0 6px,#111 6px 9px);color:#fff;font-size:11px;font-weight:bold;padding:1px 6px;text-shadow:0 0 2px #000,0 0 2px #000;border:1px solid #000}
+.pinbtn{margin-top:2px;min-height:44px;border:1px dashed #000;background:#fff;font-size:13px;font-weight:bold;border-radius:4px}
+.pinbtn[aria-pressed=true]{background:#2b2b2b;color:var(--gold)}
+.e0{background:#c9f7c2}.e1{background:#e6f9a8}.e2{background:#fff0a0}.e3{background:#ffd1a0}.e4{background:#ffb0a0}.e5{background:#ff8f8f}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+/* ===== handoff / reveal / end ===== */
+.center{text-align:center;max-width:640px;margin:0 auto}
+.center h2{font-family:"Comic Neue","Comic Sans MS",cursive;font-size:clamp(28px,4vw,40px);margin:8px 0}
+.res{display:grid;gap:12px}
+.resrow{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:2px solid var(--line);padding:10px 12px}
+.resrow .who{font-weight:bold;font-size:17px}
+.resrow .who small{display:block;font-weight:normal;font-size:13px;color:#444}
+.mini{display:flex;flex-wrap:wrap;gap:6px}
+.mini span{border:1.5px solid #222;border-radius:4px;padding:3px 7px;font-size:13px;background:#fff}
+.mini span.fail{background:#ffd6d6;text-decoration:line-through;animation:wobble .5s ease-in-out 3}
+.mini span.held{background:#d9f7d2}
+.mini span.pinned{background:#2b2b2b;color:var(--gold)}
+.pts{font-size:28px;font-weight:bold;text-align:right;line-height:1}
+.pts small{display:block;font-size:12px;font-weight:bold}
+.crown{display:inline-block;background:var(--gold);border:2px solid #000;padding:2px 8px;font-size:12px;font-weight:bold;transform:rotate(-4deg)}
+.broke{display:inline-block;background:var(--red);color:#fff;padding:2px 8px;font-size:12px;font-weight:bold;transform:rotate(3deg)}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.seal{width:150px;height:150px;margin:0 auto}
+.board{display:grid;gap:8px;margin:16px 0;text-align:left}
+.board div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);padding:10px}
+.board .rk{font-family:Anton,Impact,sans-serif;font-size:26px;color:#0a52d6}
+.board .sq{letter-spacing:2px;font-size:18px}
+.statline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.toast{min-height:22px;font-weight:bold;color:var(--green)}
+
+/* ===== Bobbie Pinn, office assistant, auntie, bobby pin ===== */
+.bobbie{position:relative;z-index:1;margin:14px auto 0;justify-content:flex-end;max-width:1180px;display:flex;align-items:flex-end;gap:6px}
+.bobbie .balloon{max-width:420px}
+@media(min-width:1560px){.bobbie{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:5;margin:0;max-width:330px}}
+.balloon{background:var(--balloon);border:1px solid #000;border-radius:10px;padding:10px 12px;font-family:"Comic Neue","Comic Sans MS",cursive;font-weight:700;font-size:15px;line-height:1.3;box-shadow:2px 2px 0 rgba(0,0,0,.25);position:relative}
+.balloon:after{content:"";position:absolute;right:-9px;bottom:16px;border:8px solid transparent;border-left-color:#000}
+.balloon b{display:block;font-family:Tahoma,sans-serif;font-size:12px;color:#0b3a99;margin-bottom:3px}
+.balloon .hideb{float:right;background:none;border:0;min-width:44px;min-height:44px;margin:-12px -12px 0 0;font-weight:bold}
+.pinbody{width:62px;height:96px;flex:none;animation:bob 3s ease-in-out infinite;background:none;border:0;padding:0}
+@keyframes bob{50%{transform:translateY(-5px) rotate(3deg)}}
+.bobbie.min .balloon{display:none}
+
+/* ===== taskbar ===== */
+.task{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:8px;padding:4px max(8px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(0px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,#3c81f3,#245edb 15%,#1f4fc4 90%,#1941a5)}
+.start{min-height:44px;padding:0 18px 0 12px;border:0;border-radius:0 12px 12px 0;color:#fff;font-weight:bold;font-style:italic;font-size:18px;text-shadow:1px 1px 1px #000;background:linear-gradient(180deg,#5cc15a,#2f9a2c 40%,#2a8a28)}
+.tasktab{min-height:36px;padding:0 12px;display:flex;align-items:center;color:#fff;font-size:13px;background:#3c81f3;border:1px solid #1941a5;border-radius:3px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tray{margin-left:auto;color:#fff;font-size:13px;padding:0 12px;min-height:36px;display:flex;align-items:center;gap:8px;background:#0f8fe6;border-left:1px solid #0c5fb0;box-shadow:inset 1px 0 0 #42b3ff}
+
+@media(max-width:820px){.hero,.play{grid-template-columns:minmax(0,1fr)}.resrow{grid-template-columns:minmax(0,1fr) auto}.resrow .mini{grid-column:1/-1;grid-row:2}.sponsor{display:none}}
+@media(max-width:520px){.hand{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-height:140px;padding:8px}.card .nm{font-size:14px}.tasktab{display:none}.bobbie .balloon{font-size:14px}.pinbody{width:48px;height:74px}.menu button{padding:0 7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+
+<div id="hill" aria-hidden="true"><svg viewBox="0 0 1200 500" preserveAspectRatio="none">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd34e"/><stop offset="1" stop-color="#2f8a1c"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5dbb34"/><stop offset="1" stop-color="#1e6b10"/></linearGradient></defs>
+<path d="M0 260 C 260 120, 560 140, 760 210 S 1100 300, 1200 230 L1200 500 L0 500Z" fill="url(#g2)" opacity=".75"/>
+<path d="M0 330 C 300 170, 640 190, 900 290 S 1150 360, 1200 330 L1200 500 L0 500Z" fill="url(#g1)"/>
+<path d="M120 300 C 340 220, 560 230, 700 270" stroke="#a6ec7a" stroke-width="6" fill="none" opacity=".5"/>
+</svg></div>
+<svg class="cloud" style="top:14%;left:6%;width:180px" viewBox="0 0 180 70" aria-hidden="true"><path d="M20 60 C0 60 0 34 24 34 C26 14 56 8 68 26 C80 6 118 8 120 32 C150 26 170 46 156 60Z" fill="#fff"/></svg>
+<svg class="cloud" style="top:28%;right:8%;width:130px" viewBox="0 0 180 70" aria-hidden="true"><path d="M20 60 C0 60 0 34 24 34 C26 14 56 8 68 26 C80 6 118 8 120 32 C150 26 170 46 156 60Z" fill="#fff" opacity=".85"/></svg>
+
+<main class="win" aria-labelledby="wintitle">
+  <div class="tbar"><span class="ttl" id="wintitle">GoodEnough.exe : Home &amp; Couch Edition 2003</span>
+    <button class="tbtn" id="minB" aria-label="Hide Bobbie">_</button>
+    <button class="tbtn" id="helpB" aria-label="How to play">?</button>
+    <button class="tbtn x" id="napB" aria-label="Take a nap (start over)">×</button></div>
+  <nav class="menu" aria-label="Menu">
+    <button id="mNew">File</button><button id="mHelp">Help</button><button id="mNap">Nap</button><span class="sp"></span>
+  </nav>
+  <div class="toolbar"><span id="crumb">New game</span><span class="sponsor">This week's chaos sponsored by Aunt Bettye's Paper Plates: "ain't nobody washing all that"</span></div>
+  <div class="body" id="app">Loading the clip art...</div>
+</main>
+
+<aside class="bobbie" id="bobbie" aria-live="polite">
+  <div class="balloon"><button class="hideb" id="hideBal" aria-label="Hide tip">×</button><b>Bobbie Pinn says</b><span id="bsay">It looks like you're trying to do too much. Want help doing less?</span></div>
+  <button class="pinbody" id="pinB" aria-label="Bobbie Pinn, tap for a tip">
+  <svg viewBox="0 0 62 96" width="100%" height="100%" aria-hidden="true">
+    <!-- a bobby pin with opinions -->
+    <path d="M22 90 L22 22 A9 9 0 0 1 40 22 L40 30 Q34 36 40 42 Q46 48 40 54 Q34 60 40 66 Q46 72 40 78 L40 90" fill="none" stroke="#2a1d17" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="22" cy="90" r="3.5" fill="#2a1d17"/><circle cx="40" cy="90" r="3.5" fill="#2a1d17"/>
+    <circle cx="26" cy="20" r="6" fill="#fff" stroke="#000"/><circle cx="38" cy="18" r="6" fill="#fff" stroke="#000"/>
+    <circle cx="27" cy="21" r="2.6" fill="#000"/><circle cx="39" cy="19" r="2.6" fill="#000"/>
+    <path d="M27 31 Q32 35 37 31" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="13" cy="26" r="3" fill="#ffd23f" stroke="#7a5b00"/><circle cx="49" cy="24" r="3" fill="#ffd23f" stroke="#7a5b00"/>
+  </svg></button>
+</aside>
+
+<footer class="task">
+  <button class="start" id="startB">lie down</button>
+  <span class="tasktab" id="tab">Good Enough</span>
+  <span class="tray"><span id="clock">--:--</span></span>
+</footer>
+
+<script>
+{
+/* ============ DATA ============
+   needs: fed clean hide dress mail time comfy fix */
+const NEED={
+ fed:['Fed','<svg viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="9" fill="#fff" stroke="#222" stroke-width="1.5"/><ellipse cx="11" cy="12" rx="6" ry="4.6" fill="#fff" stroke="#999"/><circle cx="11.5" cy="12.3" r="2.8" fill="#ffc21c" stroke="#b07a00"/></svg>'],
+ clean:['Clean','<svg viewBox="0 0 24 24"><path d="M10 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#5fd3ff" stroke="#123" stroke-width="1.2"/><path d="M19 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="#fff36b" stroke="#123"/></svg>'],
+ hide:['Hidden','<svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="1" fill="#c0732a" stroke="#3b1f08" stroke-width="1.4"/><rect x="7.5" y="5" width="9" height="6" fill="#d98b40" stroke="#3b1f08" stroke-width=".8"/><circle cx="16" cy="13.5" r="1.3" fill="#ffd23f" stroke="#3b1f08" stroke-width=".6"/></svg>'],
+ dress:['Dressed','<svg viewBox="0 0 24 24"><path d="M8 3L3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-1 2-2 3-4 3S9 5 8 3z" fill="#ff5a8a" stroke="#4a0f22" stroke-width="1.3" stroke-linejoin="round"/></svg>'],
+ mail:['Handled','<svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="1.5" fill="#fff" stroke="#222" stroke-width="1.4"/><path d="M3 6.5l9 7 9-7" fill="none" stroke="#2b6be6" stroke-width="1.6"/></svg>'],
+ time:['On time','<svg viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="9" fill="#fff36b" stroke="#222" stroke-width="1.5"/><path d="M12 7v6l4 2" stroke="#222" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>'],
+ comfy:['Comfy','<svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="7" rx="2" fill="#8d5cff" stroke="#24104d" stroke-width="1.3"/><rect x="2" y="11" width="4" height="8" rx="1.5" fill="#6b3be8" stroke="#24104d" stroke-width="1.3"/><rect x="18" y="11" width="4" height="8" rx="1.5" fill="#6b3be8" stroke="#24104d" stroke-width="1.3"/><rect x="5" y="14" width="14" height="5" fill="#a47bff" stroke="#24104d" stroke-width="1.3"/></svg>'],
+ fix:['Fixed','<svg viewBox="0 0 24 24"><path d="M15 2.5a5.5 5.5 0 0 0-5 7.6L2.8 17.3l3.9 3.9 7.2-7.2A5.5 5.5 0 0 0 21.3 8l-3.3 1.2-2.6-2.6L16.6 3z" fill="#b8c2cc" stroke="#222" stroke-width="1.3" stroke-linejoin="round"/></svg>']
+};
+// [name, effort, needs, wobbly, quip]
+const SOL=[
+ ['Paper Plates',1,['clean'],0,'Aunt Bettye approves this message.'],
+ ['Cereal for Dinner',1,['fed'],0,'Breakfast is a vibe, not a time.'],
+ ['Close the Door on It',0,['hide'],1,'Out of sight, out of the group chat.'],
+ ['The Chair',1,['hide'],0,'Every home has one. It holds clothes and secrets.'],
+ ['Laundry Basket Sweep',2,['hide','clean'],0,'Everything goes in the basket. Sort it in spring.'],
+ ['Dry Shampoo',1,['dress'],0,'Technically a shower.'],
+ ['Hoodie Over Everything',1,['dress','comfy'],1,'Works everywhere except where it doesn\'t.'],
+ ['Camera Off, Mic Muted',0,['hide'],1,'"My camera is acting up" (it is not).'],
+ ['Email Instead of Calling',1,['mail'],0,'The phone is lava.'],
+ ['Actually Call Them',5,['mail'],0,'Bobbie respects it. Bobbie will not be doing it.'],
+ ['Text "Omw" While Omw',1,['time'],1,'Legally on the way.'],
+ ['Three Rude Alarms',1,['time'],0,'Named "GET UP", "I MEAN IT" and "girl."'],
+ ['Rotisserie Chicken',1,['fed'],0,'A whole bird for less than a sandwich. Science.'],
+ ['Grocery Delivery',2,['fed','time'],0,'Someone else did the walking.'],
+ ['Duct Tape',1,['fix'],1,'Holds the universe together, temporarily.'],
+ ['Binder Clip',0,['fix'],1,'Office supply, structural engineer.'],
+ ['One (1) Video Tutorial',2,['fix'],0,'Skip the 9-minute intro. You know the one.'],
+ ['Box Fan in the Window',1,['comfy'],0,'Southern air conditioning since forever.'],
+ ['Wipes Speedrun',1,['clean'],0,'Counters, sink, doorknob, done.'],
+ ['Air Freshener Fog',1,['comfy','hide'],1,'Smells like "fresh linen" and denial.'],
+ ['Candle Diplomacy',1,['comfy'],0,'A candle says "I live like this on purpose."'],
+ ['Video Body Double',2,['mail','clean'],0,'Your friend does dishes, you do dishes. Magic.'],
+ ['Ask Your Cousin',1,['fix','mail'],1,'He is "on the way." Since Tuesday.'],
+ ['Fill It Out Ugly',1,['mail'],0,'Black pen, two cross-outs, still counts.'],
+ ['Autopay',2,['time','mail'],0,'Future you sends a thank-you card.'],
+ ['Store-Bought, Your Own Bowl',1,['fed','hide'],1,'The auntie may know. The auntie may also be tired.'],
+ ['Deep Clean Everything',5,['clean','hide'],0,'Admirable. Unnecessary. Four hours.'],
+ ['Iron the Whole Outfit',4,['dress'],0,'Even the parts under the coat.'],
+ ['Shower Steam Wrinkle Release',1,['dress'],1,'Hang it in the bathroom and pray.'],
+ ['Sleep in Tomorrow\'s Clothes',0,['dress','time'],1,'Hacker of time. Wrinkled, but punctual.'],
+ ['Handyman Online Form',3,['fix','mail'],0,'No phone calls were made in the fixing of this.'],
+ ['Pull the Shower Curtain',0,['hide'],0,'The bathroom is now a mystery.'],
+ ['Blanket Over It',1,['hide','comfy'],0,'Is it a couch or a pile? Yes.'],
+ ['Snack Plate Dinner',1,['fed','comfy'],1,'Cheese, crackers, grapes, a pickle. Curated.'],
+ ['Rinse One (1) Fork',0,['clean'],1,'The rest of the sink can wait its turn.'],
+ ['Leave Way Early',3,['time'],0,'Sit in the parking lot like a detective.'],
+ ['Template Text',0,['mail'],1,'"Hey! Following up on this :)" copy, paste, gone.'],
+ ['Cook From Scratch',4,['fed','comfy'],0,'Beautiful. Also, it\'s Tuesday.'],
+ ['Ice Pack on Your Neck',0,['comfy'],0,'Instant weather control.'],
+ ['Ask for an Extension',1,['time','mail'],1,'The worst they can say is "no," and then you\'re just here.'],
+ ['Church Fan',0,['comfy'],0,'Funeral home on one side, a blessing on the other.'],
+ ['Lint Roller Glow-Up',1,['dress','clean'],0,'Lint gone, outfit "intentional."'],
+ ['Matching Sweatsuit',1,['dress','comfy'],0,'A set is an outfit. A set is a lifestyle.'],
+ ['Put a Plant in Front of It',1,['hide','fix'],1,'Cracked wall? It\'s a plant wall now.'],
+ ['Freezer Fried Rice',1,['fed','time'],0,'Three minutes. Tastes like you tried.'],
+ ['Patient Portal Message',2,['mail','fix'],0,'Typed, sent, nobody had to say "hi, yes, hello" out loud.'],
+ ['Shared Calendar Alert',1,['time','mail'],1,'Your friend gets pinged too. Accountability, outsourced.'],
+ ['Scented Trash Bag Run',1,['clean','comfy'],0,'Take it out, the whole kitchen exhales.'],
+ ['Wig Day',1,['dress','time'],0,'Hair: done in 30 seconds. Unbothered.'],
+ ['Extension Cord and a Fan',2,['comfy','fix'],0,'Not up to code. Up to vibes.']
+];
+// [title, needs, flavor]
+const PROB=[
+ ['Company is coming in 20 minutes',['clean','hide'],'Your cousin said "around 7," which means 6:40 on the dot.'],
+ ['Nothing clean to wear to the 9 a.m.',['dress','time'],'The hamper has achieved sentience.'],
+ ['Dinner, but you have two spoons left',['fed','comfy'],'The body says lie down. The stomach says absolutely not.'],
+ ['The cabinet door fell off again',['fix','hide'],'It is hanging by one hinge and a dream.'],
+ ['Insurance wants a form by Friday',['mail','time'],'Page 4 asks a question you answered on page 2.'],
+ ['Sink full of dishes, zero forks',['clean','fed'],'You ate yogurt with a measuring spoon yesterday.'],
+ ['Bathroom check before the date',['clean','hide','dress'],'They will need to wash their hands. Prepare accordingly.'],
+ ['Lunch for tomorrow, brain at 4%',['fed','time'],'Tomorrow-you is counting on tonight-you. Tonight-you is horizontal.'],
+ ['Group chat: who is bringing what?',['mail','fed'],'Auntie said "somebody" bring potato salad and looked right at you.'],
+ ['The toilet ran all night',['fix','comfy'],'It sounds like a waterfall in a bad mood.'],
+ ['The laundry mountain has weather',['clean','dress','hide'],'There is a little cloud over it.'],
+ ['Video meeting in 5 and you are in pajamas',['dress','time','hide'],'Business on top, bonnet in the back.'],
+ ['Church in the morning, stockings have a run',['dress','fix','time'],'The usher sees everything.'],
+ ['It is 89 degrees in the apartment',['comfy','fix'],'The thermostat is decorative.'],
+ ['Landlord inspection Thursday',['clean','hide','mail'],'"Just a quick walkthrough." Sure.'],
+ ['Library books, three weeks late',['mail','time'],'The librarian is not mad. You are mad at you.'],
+ ['Couch has a mystery stain',['clean','hide'],'Nobody claims it. Everybody knows.'],
+ ['Smoke detector chirping at 3 a.m.',['fix','comfy'],'One chirp every 47 seconds, precisely when you drift off.'],
+ ['Birthday card for a coworker, due today',['mail','time'],'Everyone else wrote three heartfelt lines. Hm.'],
+ ['Kitchen smells like a decision from last week',['clean','comfy'],'Something in the fridge has opinions.'],
+ ['Cookout at Big Mama\'s at 2',['fed','dress','time'],'You were assigned "a side." Be serious about it.'],
+ ['Pharmacy refill paperwork',['mail','fix'],'The portal says "error" in three different fonts.'],
+ ['Barbershop line Saturday and you need a fit',['dress','time'],'The shop is a fashion show with clippers.'],
+ ['Guest is staying the night',['comfy','clean','hide'],'Your guest room is also your craft room, gym and storage unit.']
+];
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const HAND=8, ROUNDS=7, PINS=2, WOB=1/3, CROWN=3;
+const TIPS=[
+ 'It looks like you\'re trying to do too much. Want help doing less?',
+ 'Good enough is a finish line. You can cross it in socks.',
+ 'Wobbly cards are cheap but they might fall over. Pin the scary ones.',
+ 'Resting gets you a point AND a brand new hand. Rest is a strategy.',
+ 'The crown goes to the LOWEST effort that still works. Laziness, but make it genius.',
+ 'Every need on the problem has to be covered, or it doesn\'t count.',
+ 'If you see "Actually Call Them," know that I love you and I\'m not doing it.',
+ 'Fix the habitat, not the habit. Close the door. Problem: hidden.',
+ 'Two needs pays 7. Three needs pays 10. Minus your effort.'
+];
+const OVERTON=['Brother Overton laminated a chore chart for this.','Brother Overton made a spreadsheet. With tabs.','Brother Overton bought a label maker just for today.','Brother Overton did it the long way. Proudly.'];
+
+/* ============ helpers ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const needChip=(k,cls='')=>`<span class="need ${cls}">${NEED[k][1]}${NEED[k][0]}</span>`;
+const valueOf=p=>PROB[p][1].length===3?10:7;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+
+/* stats live in localStorage, which may or may not be home */
+const SK='good-enough-v1';
+function loadStats(){try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return {}}}
+function saveStats(s){try{localStorage.setItem(SK,JSON.stringify(s))}catch(e){}}
+
+let S;
+function freshSetup(){return {screen:'setup',mode:'solo',count:2,names:['You','Player 2','Player 3','Player 4'],bal:true}}
+
+function startGame(){
+  const humans=S.mode==='solo'?[S.names[0]||'You']:S.names.slice(0,S.count).map((n,i)=>n.trim()||('Player '+(i+1)));
+  const players=humans.map(n=>({name:n.slice(0,18),cpu:false,hand:[],score:0,pins:PINS,hist:[]}));
+  if(S.mode==='solo')players.push({name:'Brother Overton',cpu:true,hand:[],score:0,pins:PINS,hist:[]});
+  let deck=shuf([...SOL.keys(),...SOL.keys()]);
+  players.forEach(p=>{p.hand=deck.splice(0,HAND)});
+  S={...S,screen:'turn',players,deck,discard:[],probs:shuf([...PROB.keys()]).slice(0,ROUNDS),round:0,turn:0,picks:{},sel:[],pinned:[],handoff:true,result:null};
+  nextHuman(true);
+}
+function draw(){if(!S.deck.length){S.deck=shuf(S.discard);S.discard=[]}return S.deck.pop()}
+
+/* which needs a set of cards covers */
+function covers(idx){const s=new Set();idx.forEach(i=>SOL[i][2].forEach(n=>s.add(n)));return s}
+function effortOf(idx){return idx.reduce((a,i)=>a+SOL[i][1],0)}
+
+/* Overton's brain: try every subset, pick the best expected value, then sometimes overdo it */
+function cpuPick(p,prob){
+  const need=PROB[prob][1],val=valueOf(prob),h=p.hand;let best=null;
+  for(let m=1;m<(1<<h.length);m++){
+    const pos=[];for(let i=0;i<h.length;i++)if(m&(1<<i))pos.push(i);
+    const cards=pos.map(i=>h[i]),cv=covers(cards);
+    if(!need.every(n=>cv.has(n)))continue;
+    const eff=effortOf(cards),w=cards.filter(c=>SOL[c][3]).length;
+    const usePins=Math.min(w,p.pins);
+    const ev=Math.pow(1-WOB,w-usePins)*(Math.max(1,val-eff)+CROWN*.6)-usePins*.8-pos.length*.15;
+    if(!best||ev>best.ev)best={ev,pos,w};
+  }
+  if(!best||best.ev<0.9)return {rest:true};
+  let pos=best.pos.slice(),extra=false;
+  if(Math.random()<.3){const left=[...h.keys()].filter(i=>!pos.includes(i));if(left.length){left.sort((a,b)=>SOL[h[b]][1]-SOL[h[a]][1]);pos.push(left[0]);extra=true}}
+  const wob=pos.filter(i=>SOL[h[i]][3]);const pinned=wob.slice(0,Math.min(p.pins,wob.length,Math.random()<.6?2:1));
+  return {pos,pinned,extra};
+}
+
+function nextHuman(first){
+  // advance turn pointer to the next player who hasn't picked
+  while(S.turn<S.players.length&&S.players[S.turn].cpu){S.picks[S.turn]=cpuPick(S.players[S.turn],S.probs[S.round]);S.turn++}
+  if(S.turn>=S.players.length){resolveRound();return}
+  S.sel=[];S.pinned=[];
+  const humans=S.players.filter(p=>!p.cpu).length;
+  S.handoff=humans>1;
+  S.screen='turn';
+}
+
+function submit(rest){
+  S.picks[S.turn]=rest?{rest:true}:{pos:S.sel.slice(),pinned:S.pinned.slice()};
+  S.turn++;nextHuman();render();
+}
+
+function resolveRound(){
+  const prob=S.probs[S.round],need=PROB[prob][1],val=valueOf(prob);
+  const rows=S.players.map((p,pi)=>{
+    const pk=S.picks[pi];
+    if(pk.rest){return {pi,rest:true,cards:[],pts:1}}
+    const cards=pk.pos.map(i=>{const c=p.hand[i],wob=!!SOL[c][3],pin=pk.pinned.includes(i);const fail=wob&&!pin&&Math.random()<WOB;return {c,wob,pin,fail}});
+    const held=cards.filter(x=>!x.fail).map(x=>x.c),cv=covers(held);
+    const works=need.every(n=>cv.has(n)),eff=effortOf(cards.map(x=>x.c));
+    return {pi,cards,works,eff,pts:works?Math.max(1,val-eff):0,extra:pk.extra};
+  });
+  const ok=rows.filter(r=>r.works);
+  if(ok.length){const lo=Math.min(...ok.map(r=>r.eff));ok.forEach(r=>{if(r.eff===lo){r.crown=true;r.pts+=CROWN}})}
+  rows.forEach(r=>{const p=S.players[r.pi];p.score+=r.pts;
+    p.hist.push(r.rest?'rest':r.crown?'crown':r.works?'ok':'fail');
+    if(r.rest){S.discard.push(...p.hand);p.hand=[];}
+    else{const used=S.picks[r.pi].pos.slice().sort((a,b)=>b-a);used.forEach(i=>S.discard.push(p.hand.splice(i,1)[0]));p.pins-=S.picks[r.pi].pinned.length}
+    while(p.hand.length<HAND)p.hand.push(draw());
+  });
+  S.result={prob,rows};S.screen='reveal';
+  const cr=rows.filter(r=>r.crown).map(r=>S.players[r.pi].name);
+  say(cr.length?`${cr.join(' and ')} got the crown. That's the lowest effort that still worked. I'm so proud.`:'Nothing held up this time. That happens. Tomorrow is a whole other problem.');
+}
+function nextRound(){
+  S.round++;S.turn=0;S.picks={};S.result=null;
+  if(S.round>=ROUNDS){finish();return}
+  nextHuman();say(TIPS[rnd(TIPS.length)]);
+}
+function finish(){
+  S.screen='end';
+  const st=loadStats();st.games=(st.games||0)+1;st.days=st.days||[];if(!st.days.includes(today()))st.days.push(today());
+  if(st.days.length>60)st.days=st.days.slice(-60);
+  const humans=S.players.filter(p=>!p.cpu),top=Math.max(...S.players.map(p=>p.score));
+  const myBest=Math.max(...humans.map(p=>p.score));st.best=Math.max(st.best||0,myBest);
+  st.dayCount=(st.dayCount||0)+(st.lastDay===today()?0:1);st.lastDay=today();
+  if(S.mode==='solo'){const me=S.players[0],ov=S.players[1];if(me.score>ov.score)st.wins=(st.wins||0)+1;}
+  saveStats(st);S.stats=st;
+  const w=S.players.filter(p=>p.score===top).map(p=>p.name);
+  say(w.includes('Brother Overton')&&w.length===1?'Overton won by doing the most. Respectfully, you did the least and still showed up. That counts.':'Laziest Genius of the Week, right here. Good enough is a finish line.');
+}
+
+/* ============ UI ============ */
+function say(t){const b=$('#bsay');if(b)b.textContent=t;$('#bobbie').classList.remove('min');}
+
+function render(){
+  const a=$('#app');
+  $('#crumb').textContent=S.screen==='setup'?'New game':S.screen==='end'?'Week complete':`${DAYS[Math.min(S.round,6)]} : problem ${Math.min(S.round+1,ROUNDS)} of ${ROUNDS}`;
+  if(S.screen==='setup')a.innerHTML=vSetup();
+  else if(S.screen==='turn')a.innerHTML=S.handoff?vHandoff():vTurn();
+  else if(S.screen==='reveal')a.innerHTML=vReveal();
+  else a.innerHTML=vEnd();
+  $('#bobbie').classList.toggle('min',!S.bal);
+}
+const HOWTO=`<details class="howto panel" id="howto"><summary>How to play (one minute, promise)</summary><ol>
+<li>Each day of the week brings one everyday <b>problem</b> with 2 or 3 <b>needs</b> (Fed, Clean, Hidden, Dressed, Handled, On time, Comfy, Fixed).</li>
+<li>Pick cards from your hand of 8 until every need is covered. Each card has an <b>effort</b> number in the circle.</li>
+<li>If it works you score the problem's value (7 for two needs, 10 for three) <b>minus your effort</b>. Lowest effort that works also gets the <b>Good Enough Crown</b>: +3.</li>
+<li><span class="wob">WOBBLY</span> cards are cheap, but each has a 1 in 3 chance to fall over. If one falls and its need isn't covered by another card, your fix doesn't work. You get 2 <b>bobby pins</b> per week: pin a wobbly card and it holds for sure.</li>
+<li>Can't cover it, or don't want to? <b>Rest</b>: take 1 point and a whole new hand. Rest is a strategy.</li>
+<li>Seven days. Highest total wins. Solo, you play against Brother Overton, who sometimes does way too much.</li></ol></details>`;
+function vSetup(){
+  const st=loadStats();
+  const names=S.mode==='solo'?`<label>Your name <input type="text" id="n0" maxlength="18" value="${esc(S.names[0])}"></label>`:
+    S.names.slice(0,S.count).map((n,i)=>`<label>Player ${i+1} <input type="text" id="n${i}" maxlength="18" value="${esc(n)}"></label>`).join('');
+  return `<div class="hero"><div>
+  <h1 class="wordart">Good Enough</h1>
+  <p class="sub">The lowest-effort fix that still works wins. Doing the most is not the flex you think it is.</p>
+  <div class="panel paint" style="margin-top:16px"><div class="legend">Sample problem, as drawn in a paint program at 1 a.m.</div>
+   <div class="row" style="align-items:flex-start;gap:14px">${heroArt()}<div style="flex:1;min-width:180px"><b style="font-size:18px">Company is coming in 20 minutes</b><div class="row" style="margin:8px 0">${needChip('clean')}${needChip('hide')}</div>
+   <div style="font-size:14px">Deep Clean Everything (effort 5) works. So do Pull the Shower Curtain (0) and Wipes Speedrun (1). Guess which one Bobbie wants.</div></div></div></div>
+  </div><div>
+  <div class="panel"><div class="legend">Who's playing?</div><div class="modes">
+   <button class="mode" id="mSolo" aria-pressed="${S.mode==='solo'}">${overtonFace()}<span><b>Solo vs Brother Overton</b><small>Your church-committee cousin who color-codes everything and occasionally laminates a sock.</small></span></button>
+   <button class="mode" id="mPass" aria-pressed="${S.mode==='pass'}">${couchArt()}<span><b>Pass and play, 2 to 4</b><small>One device, passed around the couch. Everybody else looks at the ceiling fan.</small></span></button></div>
+   ${S.mode==='pass'?`<div class="stepper" style="margin-top:10px"><span>Players</span><button class="btn" id="cMinus" aria-label="Fewer players">−</button><b>${S.count}</b><button class="btn" id="cPlus" aria-label="More players">+</button></div>`:''}
+   <div class="names">${names}</div>
+   <div class="actions"><button class="btn go" id="go">Start the week</button></div>
+   <div class="statline" style="justify-content:flex-start">${st.games?`<span class="chip">weeks played <b>${st.games}</b></span><span class="chip">best total <b>${st.best||0}</b></span><span class="chip">days played <b>${st.dayCount||st.games}</b></span>${st.wins?`<span class="chip">Overton beaten <b>${st.wins}</b>×</span>`:''}`:'<span class="chip">First week? Bobbie is thrilled.</span>'}</div>
+  </div><div style="margin-top:12px">${HOWTO}</div></div></div>`;
+}
+function hud(){
+  return `<div class="hud"><div class="day">${DAYS.map((d,i)=>`<span class="${i===S.round?'now':i<S.round?'done':''}">${d}</span>`).join('')}</div>
+  <div class="scores">${S.players.map(p=>`<span class="chip">${esc(p.name)} <b>${p.score}</b></span>`).join('')}</div></div>`;
+}
+function probPanel(prob){
+  return `<div class="panel paint prob"><div class="tools" aria-hidden="true"><i></i><i></i><i></i><i></i><i style="background:#ff3d8b"></i><i style="background:#ffd23f"></i><i style="background:#2b8cff"></i></div>
+   <div class="val">${valueOf(prob)}<small>pts</small></div>
+   <div class="legend">Today's problem</div><h2>${esc(PROB[prob][0])}</h2><p class="flav">${esc(PROB[prob][2])}</p></div>`;
+}
+function vHandoff(){
+  const p=S.players[S.turn];
+  return `${hud()}<div class="center panel"><div class="legend">Pass the device</div>
+  <h2>Hand it to ${esc(p.name)}</h2><p>Everybody else, look at the ceiling fan. Admire it. It works so hard.</p>
+  <button class="btn go" id="show">I'm ${esc(p.name)}, show my hand</button></div>`;
+}
+function vTurn(){
+  const p=S.players[S.turn],prob=S.probs[S.round],need=PROB[prob][1],val=valueOf(prob);
+  const cards=S.sel.map(i=>p.hand[i]),cv=covers(cards),eff=effortOf(cards),all=need.every(n=>cv.has(n));
+  const wob=S.sel.filter(i=>SOL[p.hand[i]][3]&&!S.pinned.includes(i)).length;
+  const odds=Math.round(Math.pow(1-WOB,wob)*100);
+  return `${hud()}<div class="play"><div>${probPanel(prob)}
+  <div class="panel readout"><div class="legend">${S.mode==='solo'?'Your':esc(p.name)+'\'s'} fix so far</div>
+   <div class="row">${need.map(n=>needChip(n,cv.has(n)?'ok':'no')).join('')}</div>
+   <div class="grid2"><div><small>Total effort</small><span class="big">${eff}</span></div><div><small>If it all holds</small><span class="big">${all?Math.max(1,val-eff):'–'}</span> pts</div></div>
+   <div class="pins">Bobby pins left: <b>${p.pins-S.pinned.length}</b> ${wob?` · chance everything holds: <b>${odds}%</b>`:''}</div>
+   <div class="actions"><button class="btn go" id="ship" ${all?'':'disabled'}>Ship it (good enough)</button><button class="btn" id="rest">Rest instead (+1, new hand)</button></div>
+  </div></div>
+  <div><div class="legend">Your hand: tap cards to use them</div><div class="hand">${p.hand.map((c,i)=>cardHTML(c,i,S.sel.includes(i),S.pinned.includes(i),p)).join('')}</div>
+  <div style="margin-top:12px">${HOWTO}</div></div></div>`;
+}
+function cardHTML(c,i,on,pinned,p){
+  const [n,e,nd,w,q]=SOL[c];
+  const canPin=w&&on&&(pinned||p.pins-S.pinned.length>0);
+  return `<div style="display:flex;flex-direction:column;gap:4px"><button class="card" data-i="${i}" aria-pressed="${on}"><span class="eff e${e}" aria-label="effort ${e}">${e}</span>
+   <span class="nm">${esc(n)}</span><span class="nd">${nd.map(k=>needChip(k)).join('')}</span>${w?'<span><span class="wob">WOBBLY</span></span>':''}<span class="q">${esc(q)}</span></button>
+   ${canPin?`<button class="pinbtn" data-pin="${i}" aria-pressed="${pinned}">${pinned?'Pinned. It will hold.':'Pin it (use a bobby pin)'}</button>`:''}</div>`;
+}
+function vReveal(){
+  const {prob,rows}=S.result;
+  return `${hud()}<div class="panel" style="margin-bottom:14px"><div class="legend">The reveal: ${DAYS[S.round]}</div><h2 style="font-family:'Comic Neue','Comic Sans MS',cursive;margin:0;font-size:clamp(22px,3vw,30px)">${esc(PROB[prob][0])}</h2>
+  <div class="row" style="margin-top:6px">${PROB[prob][1].map(n=>needChip(n)).join('')}<span class="chip">worth <b>${valueOf(prob)}</b></span></div></div>
+  <div class="res">${rows.map(r=>{const p=S.players[r.pi];
+   const tag=r.rest?'<span class="crown" style="background:#c9e6ff">RESTED</span>':r.crown?'<span class="crown">GOOD ENOUGH CROWN</span>':r.works?'':'<span class="broke">IT FELL OVER</span>';
+   const sub=r.rest?'Took a breather and a fresh hand.':r.works?`Effort ${r.eff}. It works.`:`Effort ${r.eff}. A wobbly card gave out.`;
+   return `<div class="resrow"><div class="who">${esc(p.name)} ${tag}<small>${sub}${r.extra?' '+OVERTON[r.pi%OVERTON.length]:''}</small></div>
+   <div class="mini">${r.rest?'<span>nap</span>':r.cards.map(x=>`<span class="${x.pin?'pinned':x.fail?'fail':x.wob?'held':''}">${esc(SOL[x.c][0])} · ${SOL[x.c][1]}</span>`).join('')}</div>
+   <div class="pts">+${r.pts}<small>points</small></div></div>`}).join('')}</div>
+  <div class="actions"><button class="btn go" id="next">${S.round+1>=ROUNDS?'See the week':'Next day'}</button></div>`;
+}
+function squares(p){return p.hist.map(h=>({crown:'🟩',ok:'🟨',fail:'🟥',rest:'⬜'}[h])).join('')}
+function vEnd(){
+  const ranked=S.players.slice().sort((a,b)=>b.score-a.score),st=S.stats||loadStats();
+  const titles=['Laziest Genius of the Week','Professionally Unbothered','Did Just Enough, Beautifully','Showed Up, Counts'];
+  return `<div class="center">${sealArt()}<h2>Week complete</h2><p>Rest is a strategy. Good enough is a finish line. You crossed it.</p>
+  <div class="board">${ranked.map((p,i)=>`<div><span class="rk">${i+1}</span><span><b>${esc(p.name)}</b><br><small>${p.cpu&&i===0?'Did the most. Won anyway. Exhausting.':titles[Math.min(i,3)]}</small><br><span class="sq">${squares(p)}</span></span><span class="pts">${p.score}</span></div>`).join('')}</div>
+  <div class="statline"><span class="chip">weeks played <b>${st.games||1}</b></span><span class="chip">best total <b>${st.best||0}</b></span><span class="chip">days played <b>${st.dayCount||1}</b></span></div>
+  <div class="row" style="justify-content:center"><button class="btn pink" id="copy">Copy my results</button><button class="btn go" id="again">Another week</button><button class="btn" id="home">Change players</button></div>
+  <div class="toast" id="toast" role="status"></div>
+  <p style="font-size:13px;color:#444">🟩 crown · 🟨 worked · 🟥 fell over · ⬜ rested</p></div>`;
+}
+function shareText(){
+  const me=S.players.find(p=>!p.cpu),top=S.players.slice().sort((a,b)=>b.score-a.score)[0];
+  let s=`Good Enough 2003 : ${me.score} pts`;
+  if(S.mode==='solo')s+=me.score>S.players[1].score?' (beat Brother Overton)':me.score===S.players[1].score?' (tied Brother Overton)':' (Overton did the most)';
+  return s+'\n'+S.players.filter(p=>!p.cpu).map(p=>(S.players.length>2||S.mode==='pass'?p.name+' ':'')+squares(p)).join('\n')+'\ngood enough is a finish line';
+}
+
+/* ============ little drawings ============ */
+function heroArt(){return `<svg viewBox="0 0 150 110" width="150" height="110" aria-hidden="true">
+<rect x="4" y="8" width="58" height="96" fill="#c0732a" stroke="#000" stroke-width="2"/><circle cx="52" cy="58" r="3.5" fill="#ffd23f" stroke="#000"/>
+<path d="M66 100 Q80 50 96 62 Q112 30 128 60 Q146 56 144 100Z" fill="#ff9cc6" stroke="#000" stroke-width="2"/>
+<path d="M78 86 l10-8 M96 92 l14-10 M118 84 l12 4" stroke="#000" stroke-width="2"/>
+<text x="68" y="24" font-family="Comic Sans MS,cursive" font-size="13" font-weight="bold">behind</text><text x="72" y="38" font-family="Comic Sans MS,cursive" font-size="13" font-weight="bold">the door</text>
+<path d="M66 40 Q58 46 60 54" stroke="#d8262c" stroke-width="2.5" fill="none"/><path d="M56 50 l4 5 4-5" stroke="#d8262c" stroke-width="2.5" fill="none"/></svg>`}
+function overtonFace(){return `<svg viewBox="0 0 70 70" width="70" height="70" aria-hidden="true"><rect x="2" y="2" width="66" height="66" fill="#bfe3ff" stroke="#000"/>
+<circle cx="35" cy="34" r="18" fill="#7a4a2a" stroke="#000" stroke-width="1.5"/><path d="M18 30 Q35 8 52 30" fill="#1b1b1b"/>
+<rect x="22" y="31" width="11" height="7" rx="2" fill="#fff" stroke="#000"/><rect x="37" y="31" width="11" height="7" rx="2" fill="#fff" stroke="#000"/><path d="M33 34h4" stroke="#000"/>
+<path d="M28 44 Q35 48 42 44" stroke="#000" stroke-width="2" fill="none"/><path d="M14 68 Q35 50 56 68" fill="#2b6be6" stroke="#000"/><path d="M33 56l2 8 2-8z" fill="#ffd23f" stroke="#000" stroke-width=".8"/>
+<rect x="46" y="48" width="18" height="14" fill="#fff" stroke="#000" transform="rotate(-8 55 55)"/><path d="M49 53h11M49 56h11M49 59h8" stroke="#2b6be6" transform="rotate(-8 55 55)"/></svg>`}
+function couchArt(){return `<svg viewBox="0 0 70 70" width="70" height="70" aria-hidden="true"><rect x="2" y="2" width="66" height="66" fill="#fff3b0" stroke="#000"/>
+<rect x="10" y="32" width="50" height="16" rx="5" fill="#8d5cff" stroke="#000" stroke-width="1.5"/><rect x="6" y="38" width="10" height="18" rx="3" fill="#6b3be8" stroke="#000"/><rect x="54" y="38" width="10" height="18" rx="3" fill="#6b3be8" stroke="#000"/>
+<rect x="14" y="44" width="42" height="10" fill="#a47bff" stroke="#000"/>
+<circle cx="24" cy="26" r="7" fill="#5a3418" stroke="#000"/><circle cx="46" cy="26" r="7" fill="#c68b5a" stroke="#000"/><circle cx="35" cy="22" r="7" fill="#8a5530" stroke="#000"/>
+<rect x="30" y="30" width="10" height="6" rx="1" fill="#333" stroke="#000"/></svg>`}
+function sealArt(){return `<svg class="seal" viewBox="0 0 150 150" aria-hidden="true">
+<path d="${Array.from({length:24},(_,i)=>{const a=i/24*Math.PI*2,r=i%2?62:72;return (i?'L':'M')+(75+Math.cos(a)*r).toFixed(1)+' '+(75+Math.sin(a)*r).toFixed(1)}).join(' ')}Z" fill="#ffd23f" stroke="#000" stroke-width="2.5"/>
+<circle cx="75" cy="75" r="50" fill="#ff3d8b" stroke="#000" stroke-width="2"/><circle cx="75" cy="75" r="42" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="75" y="64" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="15" fill="#fff">CERTIFIED</text>
+<text x="75" y="86" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="21" fill="#fff">GOOD</text>
+<text x="75" y="106" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="21" fill="#fff">ENOUGH</text></svg>`}
+
+/* ============ events ============ */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  const id=t.id;
+  if(id==='mSolo'){readNames();S.mode='solo';render();return}
+  if(id==='mPass'){readNames();S.mode='pass';render();return}
+  if(id==='cMinus'){readNames();S.count=Math.max(2,S.count-1);render();return}
+  if(id==='cPlus'){readNames();S.count=Math.min(4,S.count+1);render();return}
+  if(id==='go'){readNames();startGame();say('New week, new nonsense. Remember: the crown goes to the least effort that still works.');render();return}
+  if(id==='show'){S.handoff=false;render();return}
+  if(t.dataset.i!==undefined){const i=+t.dataset.i;if(S.sel.includes(i)){S.sel=S.sel.filter(x=>x!==i);S.pinned=S.pinned.filter(x=>x!==i)}else S.sel.push(i);
+    const c=S.players[S.turn].hand[i];if(!S.sel.includes(i)){}else if(SOL[c][1]>=4)say(`${SOL[c][0]}? Effort ${SOL[c][1]}? Baby. Look at the rest of your hand first.`);
+    render();focusSel(`[data-i="${i}"]`);return}
+  if(t.dataset.pin!==undefined){const i=+t.dataset.pin;S.pinned=S.pinned.includes(i)?S.pinned.filter(x=>x!==i):[...S.pinned,i];render();focusSel(`[data-pin="${i}"]`);return}
+  if(id==='ship'){submit(false);return}
+  if(id==='rest'){say('Rest is a strategy. Fresh hand coming up.');submit(true);return}
+  if(id==='next'){nextRound();render();scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+  if(id==='again'){const keep={mode:S.mode,count:S.count,names:S.names,bal:S.bal};S={...freshSetup(),...keep};startGame();render();return}
+  if(id==='home'||id==='mNew'){const keep={mode:S.mode||'solo',count:S.count||2,names:S.names,bal:S.bal};S={...freshSetup(),...keep};render();return}
+  if(id==='napB'||id==='mNap'||id==='startB'){if(S.screen==='setup'){say('We\'re already resting. Look at us. Thriving.');return}
+    if(t.dataset.sure){const keep={mode:S.mode,count:S.count,names:S.names,bal:S.bal};S={...freshSetup(),...keep};say('Nap taken. Game cleared. Zero shame, full reset.');render();return}
+    say('Tap that again if you want to end this week and start over. No judgment either way.');document.querySelectorAll('#napB,#mNap,#startB').forEach(b=>b.dataset.sure=1);setTimeout(()=>document.querySelectorAll('#napB,#mNap,#startB').forEach(b=>delete b.dataset.sure),5000);return}
+  if(id==='helpB'||id==='mHelp'){const h=$('#howto');if(h){h.open=!h.open;h.scrollIntoView({block:'nearest'});h.querySelector('summary').focus()}else say(TIPS[3]);return}
+  if(id==='minB'||id==='hideBal'){S.bal=!S.bal;render();return}
+  if(id==='pinB'){S.bal=true;say(TIPS[rnd(TIPS.length)]);render();return}
+  if(id==='copy'){const txt=shareText(),done=()=>{$('#toast').textContent='Copied. Go brag gently.'};
+    try{navigator.clipboard.writeText(txt).then(done,()=>fallbackCopy(txt,done))}catch(err){fallbackCopy(txt,done)}return}
+});
+document.addEventListener('input',e=>{if(e.target.id&&/^n\d$/.test(e.target.id))S.names[+e.target.id.slice(1)]=e.target.value});
+function readNames(){document.querySelectorAll('input[id^=n]').forEach(el=>S.names[+el.id.slice(1)]=el.value)}
+function focusSel(sel){const el=document.querySelector(sel);if(el)el.focus({preventScroll:true})}
+function fallbackCopy(txt,done){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){$('#toast').textContent='Copy blocked here. Here it is to copy by hand: '+txt}ta.remove()}
+
+/* the tray clock, because 2003 */
+function tick(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+tick();setInterval(tick,30000);
+
+/* boot, with state that survives a reload of the artifact */
+function start(data){
+  S=(data&&data.screen)?data:freshSetup();
+  render();
+  try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+<p style="position:relative;margin:0;padding:14px 16px 64px;text-align:center;background:#2a62d8;color:#fff;font:700 16px/1.6 Karla,Nunito,system-ui,sans-serif"><a href="https://arcade.neuroscouts.org/" style="color:inherit">Back to the Daily Arcade</a> &nbsp; <a href="https://neuroscouts.org" style="color:inherit">Made by NeuroScouts</a></p>
+</body></html>

@@ -1,0 +1,540 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Orbit</title>
+<meta name="claude:search" content="Orbit is a Saturday-morning-cartoon strategy game about building a block where everybody gives something and everybody needs something. Invite neighbors into three orbit rings around you, place them next to the people who can help them, and keep the whole community going for ten weekly episodes. Play solo, against a CPU neighbor, or pass-and-play with two people. Looks like a 1980s cartoon in space with thick outlines, a wood-paneled TV, a VHS label and a planet auntie host.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&family=Nunito:wght@600;800;900&display=swap">
+<style>
+/* Orbit. A NeuroScouts joint. Hand-inked at 8:30am on a Saturday, cereal in lap. */
+:root{color-scheme:dark;--sky:#2a0e5c;--sky2:#3f1688;--ink:#120624;--paper:#fff6e0;--pink:#ff3d9a;--cyan:#23e0ff;--sun:#ffd23f;--red:#ff2e4d;--wood:#7a4520;--head:"Bungee","Arial Black",Impact,sans-serif;--body:"Nunito","Trebuchet MS",system-ui,sans-serif;--hand:"Permanent Marker","Comic Sans MS",cursive}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--sky)}
+body{margin:0;color:var(--paper);font:600 16px/1.5 var(--body);overflow-x:clip;
+ background:radial-gradient(circle at 12% 18%,#fff 1.2px,transparent 2px) 0 0/140px 140px,radial-gradient(circle at 70% 60%,#ffd23f 1.4px,transparent 2.2px) 0 0/210px 190px,radial-gradient(circle at 40% 80%,#7fe9ff 1px,transparent 1.8px) 0 0/90px 110px,linear-gradient(180deg,#1c0942 0%,var(--sky) 40%,var(--sky2) 100%)}
+.band{padding-block:clamp(18px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--cyan);outline-offset:3px}
+.btn{min-height:46px;padding:8px 16px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);font-family:var(--head);font-size:15px;box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.pink{background:var(--pink);color:#fff}.btn.sun{background:var(--sun)}.btn.cyan{background:var(--cyan)}
+.btn[aria-pressed=true]{background:var(--sun)}
+
+/* HERO */
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
+.vhs{display:inline-flex;flex-wrap:wrap;gap:4px 14px;align-items:center;background:#fffdf4;color:#1d1d6b;font-family:var(--hand);font-size:15px;padding:6px 14px;border:3px solid var(--ink);border-radius:4px;transform:rotate(-1.2deg);box-shadow:3px 3px 0 var(--ink)}
+.vhs b{font-family:var(--head);font-weight:400;color:var(--red);font-size:12px}
+.herogrid{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto);gap:14px 26px;align-items:center;margin-top:14px}
+.saturn{width:clamp(120px,17vw,190px);display:block}
+.logo{font-size:clamp(54px,10vw,104px);color:var(--sun);letter-spacing:.02em;text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--ink);transform:rotate(-3deg);display:inline-block}
+.tag{font-size:17px;max-width:46ch;margin:12px 0 0}
+.tag em{font-style:normal;color:var(--cyan)}
+.modes{display:grid;gap:10px;justify-items:stretch}
+.modes p{margin:0;font-family:var(--head);font-size:13px;color:var(--sun)}
+.rating{position:absolute;right:max(5vw,16px);top:calc(env(safe-area-inset-top,0px) + 14px);font-family:var(--head);font-size:11px;background:#000;color:#fff;border:2px solid #fff;padding:4px 6px;line-height:1.1;text-align:center}
+.hero{position:relative}
+@media(max-width:860px){.herogrid{grid-template-columns:minmax(0,auto) minmax(0,1fr)}.modes{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.rating{display:none}.herogrid{grid-template-columns:minmax(0,1fr)}.saturn{position:absolute;right:8px;top:calc(env(safe-area-inset-top,0px) + 96px);width:96px}.modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.modes p{grid-column:1/-1}.modes .btn{font-size:12px;padding:6px 4px;line-height:1.15}.logo{font-size:56px}.tag{margin-top:6px}.tag{font-size:16px;padding-right:0}.logo{margin-top:8px}}
+
+/* GAME */
+.game{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.game>section{grid-column:1;grid-row:1}.game>.panel{grid-column:2;grid-row:1/span 2}.game>.roster{grid-column:1;grid-row:2;margin-top:0}
+@media(max-width:900px){.game{grid-template-columns:minmax(0,1fr)}.game>section,.game>.panel,.game>.roster{grid-column:1;grid-row:auto}}
+.tv{background:linear-gradient(135deg,#9a5a2a,#6a3816 40%,#8a4d22 70%,#5c2f12);border:4px solid var(--ink);border-radius:34px;padding:16px;box-shadow:8px 8px 0 var(--ink)}
+.screen{background:radial-gradient(circle at 50% 50%,#4a1a96 0%,#250a55 62%,#150535 100%);border:4px solid var(--ink);border-radius:26px;overflow:hidden;position:relative}
+#board{display:block;width:100%;height:auto;touch-action:manipulation}
+.knobs{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-family:var(--head);font-size:12px;color:#f6d7b0;gap:10px;flex-wrap:wrap}
+.knobs i{display:inline-block;width:18px;height:18px;border-radius:50%;background:#2a160a;border:3px solid var(--ink);vertical-align:middle;margin-left:4px}
+.slot{cursor:pointer}
+.slot:focus{outline:none}.slot:focus-visible .foc{stroke:var(--cyan);stroke-width:5;opacity:1}
+.foc{opacity:0}
+.pulse{animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.45}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.panel{display:grid;gap:14px}
+.card{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:5px 5px 0 var(--ink)}
+.ep{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline}
+.ep h2{font-size:clamp(22px,3vw,30px);color:var(--pink)}
+.ep .wk{font-family:var(--head);font-size:13px}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.score span{background:var(--ink);color:var(--paper);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.score span b{color:var(--sun)}
+.fc{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;background:var(--sun)}
+.fc h3{font-size:17px}.fc p{margin:2px 0 0;font-size:15px}
+.hint{font-size:15px;background:var(--ink);color:var(--paper);border:3px solid var(--cyan);border-radius:14px;padding:10px 14px}
+.hint b{color:var(--sun)}
+.door h3{font-size:18px;color:var(--sun);margin:4px 0 8px}
+.lineup{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.nb{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;text-align:left;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:10px;box-shadow:4px 4px 0 var(--ink);min-height:44px}
+.nb[aria-pressed=true]{background:var(--cyan);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.nb:disabled{opacity:.5;cursor:not-allowed}
+.nb svg{width:58px;height:58px}
+.nb b{font-family:var(--head);font-weight:400;font-size:15px;display:block;line-height:1.1}
+.nb small{display:block;font-size:13px;line-height:1.25;margin:2px 0 6px;color:#3d2a5a}
+.chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px}
+.g{display:inline-flex;align-items:center;gap:3px;border:2px solid var(--ink);border-radius:999px;padding:0 7px 0 3px;font-weight:800;font-size:12.5px;line-height:20px;color:var(--ink)}
+.g svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.need{border-style:dashed;background:#fff!important}
+.lbl{font-weight:900;font-size:12px;text-transform:none;margin-right:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts .btn{flex:1 1 140px}
+.insp h3{font-size:18px}.insp p{margin:4px 0}
+.insp .acts{margin-top:10px}
+.roster{margin-top:16px}
+.roster h3{font-size:16px;color:var(--sun);margin-bottom:8px}
+.rl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;list-style:none;margin:0;padding:0}
+.rl li{display:flex;gap:8px;align-items:center;font-size:14px;border-bottom:2px dotted #ffffff33;padding:4px 0}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid var(--ink)}
+.peek{margin-top:10px}
+
+.how{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}}
+details.card summary{font-family:var(--head);font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--pink)}
+details.card ol{padding-left:22px;margin:8px 0}details.card li{margin-bottom:6px}
+.stats{background:var(--pink);color:#fff}
+.stats h3{font-size:18px}
+.statrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;text-align:center}
+.statrow b{display:block;font-family:var(--head);font-weight:400;font-size:30px;line-height:1}
+.statrow span{font-size:13px}
+footer{border-top:4px solid var(--ink);background:var(--sun);color:var(--ink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;font-size:15px}
+footer b{font-family:var(--head);font-weight:400}
+footer a{color:var(--ink)}
+
+#modal[hidden],[hidden]{display:none!important}
+#modal{position:fixed;inset:0;background:#120624cc;display:grid;place-items:center;padding:20px max(16px,4vw);z-index:9;overflow:auto}
+#modal .card{max-width:560px;width:100%;max-height:calc(100vh - 40px);overflow:auto}
+#modal h2{font-size:clamp(24px,4vw,32px);color:var(--pink);margin-bottom:6px}
+#modal ul{padding-left:20px;margin:6px 0}#modal li{margin-bottom:4px;font-size:15px}
+.ad{margin-top:12px;border:3px dashed var(--ink);border-radius:12px;padding:8px 12px;background:var(--sun);font-size:14px}
+.ad b{font-family:var(--head);font-weight:400}
+.big{font-family:var(--head);font-size:48px;color:var(--ink);line-height:1}
+.squares{font-size:22px;letter-spacing:2px}
+.pr{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding:6px 0;font-weight:800}
+.sticker{display:inline-block;background:var(--cyan);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:2px 10px;font-family:var(--head);font-size:12px;transform:rotate(4deg)}
+</style>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="vhs"><b>SP</b> ORBIT! eps 1 thru 10 · Saturday a.m. <span>DO NOT TAPE OVER (this means you, Kevin)</span></div>
+  <div class="rating" aria-hidden="true">TV-ND<br>E/I</div>
+  <div class="herogrid">
+   <svg class="saturn" viewBox="0 0 220 200" role="img" aria-label="Auntie Saturn, the host, a planet with hoop-earring rings and a church fan">
+    <defs><linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8743f"/><stop offset="1" stop-color="#7a4426"/></linearGradient></defs>
+    <ellipse cx="108" cy="104" rx="104" ry="24" transform="rotate(-12 108 104)" fill="none" stroke="#120624" stroke-width="14"/>
+    <ellipse cx="108" cy="104" rx="104" ry="24" transform="rotate(-12 108 104)" fill="none" stroke="#ffd23f" stroke-width="8"/>
+    <circle cx="108" cy="100" r="60" fill="url(#pl)" stroke="#120624" stroke-width="5"/>
+    <path d="M56 78 Q108 66 160 78" stroke="#d08a52" stroke-width="7" fill="none" opacity=".7"/>
+    <path d="M50 120 Q108 132 166 118" stroke="#5e331b" stroke-width="7" fill="none" opacity=".5"/>
+    <path d="M60 64 Q70 26 108 30 Q150 28 158 66 Q132 52 108 54 Q84 52 60 64z" fill="#ff3d9a" stroke="#120624" stroke-width="4"/>
+    <circle cx="150" cy="40" r="11" fill="#ff3d9a" stroke="#120624" stroke-width="4"/>
+    <path d="M80 60 Q108 44 140 58" stroke="#ffd23f" stroke-width="5" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <ellipse cx="88" cy="92" rx="9" ry="8" fill="#fff"/><ellipse cx="128" cy="92" rx="9" ry="8" fill="#fff"/>
+    <circle cx="90" cy="93" r="4.5" fill="#120624"/><circle cx="130" cy="93" r="4.5" fill="#120624"/>
+    <path d="M74 90 Q88 76 104 88 M112 88 Q128 76 142 90" stroke="#120624" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M92 116 Q108 126 124 116" stroke="#3a1a0c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="78" cy="110" r="7" fill="#ff3d9a" opacity=".35"/><circle cx="138" cy="110" r="7" fill="#ff3d9a" opacity=".35"/>
+    <circle cx="50" cy="112" r="10" fill="none" stroke="#120624" stroke-width="7"/><circle cx="50" cy="112" r="10" fill="none" stroke="#ffd23f" stroke-width="3.5"/>
+    <circle cx="166" cy="112" r="10" fill="none" stroke="#120624" stroke-width="7"/><circle cx="166" cy="112" r="10" fill="none" stroke="#ffd23f" stroke-width="3.5"/>
+    <path d="M6 116 A104 24 -12 0 0 212 72" transform="rotate(0)" fill="none" stroke="#120624" stroke-width="14"/>
+    <path d="M6 116 A104 24 -12 0 0 212 72" fill="none" stroke="#ffd23f" stroke-width="8"/>
+    <g transform="rotate(14 186 150)"><rect x="183" y="150" width="6" height="40" rx="3" fill="#7a4520" stroke="#120624" stroke-width="3"/><rect x="160" y="112" width="52" height="42" rx="10" fill="#23e0ff" stroke="#120624" stroke-width="4"/><text x="186" y="131" font-family="Bungee,Impact" font-size="10" text-anchor="middle" fill="#120624">AUNTIE</text><text x="186" y="145" font-family="Bungee,Impact" font-size="10" text-anchor="middle" fill="#120624">SATURN</text></g>
+   </svg>
+   <div>
+    <h1 class="logo">ORBIT!</h1>
+    <p class="tag">Saturday morning on the block. Everybody gives something, everybody needs something. Put your people where they can <em>reach each other</em> and keep the whole orbit spinning for ten episodes.</p>
+   </div>
+   <div class="modes" role="group" aria-label="Game mode">
+    <p>Pick your channel</p>
+    <button class="btn" id="m-solo" data-m="solo">Solo</button>
+    <button class="btn" id="m-cpu" data-m="cpu">Vs. Deacon Marvin</button>
+    <button class="btn" id="m-pp" data-m="pp">Pass &amp; play (2)</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main class="band"><div class="wrap game">
+ <section>
+  <div class="tv">
+   <div class="screen"><svg id="board" viewBox="-280 -280 560 560" role="group" aria-label="Your orbit board"></svg></div>
+   <div class="knobs"><span id="chan">CH 3 · ORBIT</span><span>VOL<i></i><i></i></span></div>
+  </div>
+  <div class="peek" id="peek"></div>
+ </section>
+ <aside class="panel">
+  <div class="card"><div class="ep"><h2 id="ep-t">Episode</h2><span class="wk" id="ep-w"></span></div><div class="score" id="score"></div></div>
+  <div class="card fc" id="fc"></div>
+  <div class="hint" id="hint" aria-live="polite"></div>
+  <div class="card insp" id="insp" hidden></div>
+  <div class="door"><h3>Knock knock: new neighbors at the door</h3><div class="lineup" id="lineup"></div></div>
+  <div class="acts"><button class="btn" id="undo">Undo turn</button><button class="btn pink" id="end">End turn</button></div>
+ </aside>
+ <div class="roster"><h3 id="rost-h">Who's in your orbit</h3><ul class="rl" id="roster"></ul></div>
+</div></main>
+
+<section class="band"><div class="wrap how">
+ <details class="card" id="howto">
+  <summary>How to play (one minute, promise)</summary>
+  <ol>
+   <li><b>You're the sun in the middle.</b> Three orbit rings circle you: inner, middle, outer. Neighbors live in the slots.</li>
+   <li><b>Everybody gives and everybody needs.</b> Each neighbor gives one or two kinds of help (Plates, Rides, Ears, Forms, Fixes, Quiet) and needs one kind. Each can help a set number of people a week.</li>
+   <li><b>Help only reaches next door:</b> the slot on either side in the same ring, and the slot straight in or straight out on the same spoke. The inner ring also touches you.</li>
+   <li><b>Each episode you do one thing:</b> invite a neighbor from the door into an empty slot, or move one resident to a touching slot (swapping if it's taken). You may also hand out one rest week.</li>
+   <li><b>Then the week plays out.</b> Glowing beams show who helps who. Met needs score: you and the inner ring 3, middle 2, outer 1. Auntie Saturn's forecast bends the rules every week.</li>
+   <li><b>Unmet twice in a row?</b> That neighbor drifts one ring out to catch their breath. From the outer ring they move in with a cousin for a while. Door stays open.</li>
+   <li><b>Rest is a strategy.</b> You get two rest weeks per game. A resting neighbor needs nothing, gives nothing, and comes back able to help one more person.</li>
+  </ol>
+  <p>Vs. Deacon Marvin: he builds his own block across the street from the same doorstep, and you take turns picking first. Pass &amp; play: same thing, two humans, one device.</p>
+ </details>
+ <div class="card stats"><h3>Your channel stats</h3><div class="statrow" id="stats"></div></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <span><b>ORBIT!</b> is brought to you by Frosted Spoon-Os, part of this complete breakfast. Not a real cereal. Unfortunately.</span>
+ <span>A <a href="https://neuroscouts.org">NeuroScouts</a> production</span>
+</div></footer>
+
+<div id="modal" hidden><div class="card" id="mbox" role="dialog" aria-modal="true" aria-labelledby="mh"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const toBoard=()=>{if(innerWidth<900){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;$('.tv').scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rint=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rint(a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rint(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// the six kinds of help. no capes required.
+const G={plate:['Plates','#ff8a3d'],ride:['Rides','#23e0ff'],ear:['Ears','#ff7fc0'],form:['Forms','#ffd23f'],fix:['Fixes','#b48cff'],quiet:['Quiet','#8ff0cf']};
+const GK=Object.keys(G);
+const IC={
+ plate:'<circle r="6"/><circle r="2.8"/>',
+ ride:'<path d="M-6.5 2.5h13v-3l-2.5-3.5h-8l-2.5 3.5z"/><circle cx="-3.5" cy="3.5" r="1.6"/><circle cx="3.5" cy="3.5" r="1.6"/>',
+ ear:'<path d="M-3.5 4.5c0 1.8 1.4 2.5 2.8 2.5 2 0 2.4-2.5 3.6-3.8C4.4 2 5 0.6 5-1.2 5-4.6 2.6-6.6-0.2-6.6S-5-4.6-5-1.6"/><path d="M-1.6-1.4c0-1.4.8-2.4 1.8-2.4s1.8.8 1.8 2c0 1.6-1.4 1.6-1.4 3"/>',
+ form:'<rect x="-4.5" y="-6.5" width="9" height="13" rx="1"/><path d="M-2.5-3h5M-2.5 0h5M-2.5 3h3"/>',
+ fix:'<path d="M-5.5 5.5l6-6"/><path d="M0.5-0.5a3.4 3.4 0 1 0 3-5l-1.8 1.8.2 1.8 1.8.2 1.8-1.8a3.4 3.4 0 0 1-5 3z"/>',
+ quiet:'<path d="M2.5-6a6.2 6.2 0 1 0 4 9.6A5.2 5.2 0 0 1 2.5-6z"/>'};
+const chip=(k,need)=>`<span class="g${need?' need':''}" style="background:${G[k][1]}"><svg viewBox="-8 -8 16 16" aria-hidden="true">${IC[k]}</svg>${G[k][0]}</span>`;
+
+// the neighbors: [name, role, gives, needs, can help, hair override]
+const CH=[
+['Theo','Knows every bus route by heart',['ride','form'],'quiet',2],
+['Miss Lorraine','Head usher, fan always ready',['plate','ear'],'ride',2],
+['Dre','Barber, unlicensed therapist',['ear','fix'],'form',2,3],
+['Keisha','Night-shift nurse',['form','ear'],'plate',1],
+['Big Rob','Grill master, self-appointed',['plate'],'ear',3],
+['Granddaddy Earl','Fixes anything with duct tape',['fix'],'ride',3,5],
+['Deja','Poet, 3am texter',['ear','quiet'],'fix',2,1],
+['River','Tattoo artist, they/them',['quiet','fix'],'plate',2],
+['Nana June','Has a candy dish for everybody',['plate','quiet'],'fix',2,8],
+['Marcus','The family IT guy, against his will',['fix','form'],'plate',2,3],
+['Jasmine','Drives for an app, knows shortcuts',['ride'],'quiet',3,4],
+['Sister Patrice','Choir alto, prayer warrior',['ear','plate'],'form',2,6],
+['Lil Man','Twelve, already has a business card',['fix'],'ear',2,3],
+['Professor Okafor','Reads the fine print for fun',['form'],'plate',3,5],
+['Brittani with an i','Hype woman, iced coffee in hand',['ride','ear'],'form',2,7],
+['Coach Benita','Whistle on at all times',['ride','fix'],'ear',2,2],
+['Tía Rosa','Feeds the whole floor on Sundays',['plate','ride'],'form',2,2],
+['Yusuf','Librarian, quiet-room guardian',['form','quiet'],'ride',2,3],
+['Mama Kay','Runs the home daycare',['plate','ear'],'quiet',2,6],
+['Kenji','Speedrunner, autistic, unbothered',['quiet','fix'],'ride',2,0],
+['Tasha','Paralegal, notary stamp in purse',['form','ride'],'ear',2,4],
+['Uncle Reggie','Owns a van and a story',['ride','plate'],'form',2,5],
+['Bree','Body-doubling queen',['quiet','form'],'plate',2,1],
+['Mr. Alvin','Retired mailman, knows everybody',['form','ear'],'fix',2,5],
+['Zora','ADHD chaos baker',['plate','ride'],'quiet',2,0],
+['Jalen','College kid, home for break',['fix','ear'],'plate',1,3],
+['Ms. Hattie','Owns the best porch on the block',['quiet','ear'],'ride',2,8],
+['Cousin Pooh','Will drive anywhere for gas money',['ride'],'plate',2,0],
+['Imani','Doula, calm in every storm',['ear','plate'],'fix',2,1],
+['Dr. Nkem','PhD in bees, hates small talk',['form','quiet'],'fix',2,4]];
+
+const EV=[
+{id:'cookout',n:'Cookout Sunday',t:'Anybody who gives Plates can help one extra person this week.'},
+{id:'flu',n:'Something going around',t:'Everybody can help one fewer person (but never less than one). Hydrate.'},
+{id:'first',n:'First of the month',t:'Everybody in the outer orbit needs Forms this week instead of their usual.'},
+{id:'chat',n:'Group chat is popping',t:'Anyone can help anyone in the same ring this week, not just next door.'},
+{id:'heat',n:'Heat wave',t:'The outer orbit is staying inside with the AC. They can\'t help anybody this week.'},
+{id:'payday',n:'Payday Friday',t:'Every need that gets met scores one bonus point.'},
+{id:'revival',n:'Revival week',t:'Anybody who gives Ears can help one extra person.'},
+{id:'car',n:'Your car is in the shop',t:'You need Rides this week. Nobody is calling the tow truck. We are texting the tow truck.'},
+{id:'calm',n:'A regular week',t:'Nothing special happening. Rare. Savor it.'},
+{id:'block',n:'Block party',t:'Everyone in the inner orbit can help one extra person.'}];
+
+const TITLES=['The One Where Nobody Has a Car','Casserole Diplomacy','The Group Chat Strikes Back','Who Took My Tupperware?','Low Battery Saturday','The Great Paperwork Caper','Night of the Living Laundry','Auntie Saturn Has Notes','Gravity Is a Group Project','The Porch Summit','Return of the Spare Key','Everybody Needs Somebody','Spoons in Space','The Potluck Paradox','Mercury in Retrograde (Again)'];
+const ADS=[
+['Frosted Spoon-Os','The cereal that is okay with you eating it at 4pm.'],
+['Rest-O-Matic Couch Cushions','Lie down on purpose. Rest is a strategy.'],
+['Captain Carpool action figure','Sold separately. Batteries not included. Feelings included.'],
+['Auntie Saturn Fan Club','Get a church fan with your face on it. Send no money.'],
+['Phone calls?','Never heard of her. Text the block instead.'],
+['Good Enough Glue','Holds things together long enough. Good enough is a finish line.'],
+['The Habitat Shop','Fix the habitat, not the habit. Now with more shelves.']];
+const RN=['center','inner','middle','outer'];
+const RAD=[0,96,168,238];
+const RINGBG={1:'#ff9fd0',2:'#8eeeff',3:'#ffe58a'};
+
+// geometry: 6 spokes, 3 rings. neighbors = same ring left/right + same spoke in/out
+const P=k=>{if(k==='0')return[0,0];const[r,s]=k.split('-').map(Number);const a=(-90+s*60)*Math.PI/180;return[RAD[r]*Math.cos(a),RAD[r]*Math.sin(a)]};
+function adj(k){
+ if(k==='0')return[0,1,2,3,4,5].map(s=>'1-'+s);
+ const[r,s]=k.split('-').map(Number);const o=[`${r}-${(s+1)%6}`,`${r}-${(s+5)%6}`];
+ o.push(r===1?'0':`${r-1}-${s}`);if(r<3)o.push(`${r+1}-${s}`);return o;
+}
+const near=(a,b)=>adj(a).includes(b);
+const ALL=[];for(let r=1;r<=3;r++)for(let s=0;s<6;s++)ALL.push(r+'-'+s);
+
+// faces: thick-line cartoon folks, drawn in a 60px circle
+const SK=['#3b2219','#5a3825','#7a4a2c','#8d5a3b','#a86b45','#c68a5c','#e3b48c','#4a2c20'];
+const HC=['#140a06','#2b1810','#4a2a14','#1a0d08'];
+const SH=['#ff3d9a','#23e0ff','#ffd23f','#ff8a3d','#b48cff','#8ff0cf'];
+function face(id,bg){
+ const c=CH[id],i=id,sk=SK[(i*3+1)%8],hair=c[5]!=null?c[5]:(i*5)%8,acc=(i*7+2)%6,sh=SH[(i*5+3)%6],sh2=SH[(i*5+1)%6],hc=hair===8?'#e2ddd3':HC[i%4];
+ const O='stroke="#120624" stroke-width="2"';let back='',front='',ac='';
+ if(hair===0||hair===8)back=`<circle cx="0" cy="-6" r="19" fill="${hc}" ${O}/>`;
+ if(hair===1)back=`<path d="M-15-4Q-17 16-14 26M-10 0Q-11 20-9 28M10 0Q11 20 9 28M15-4Q17 16 14 26" stroke="${hc}" stroke-width="5" stroke-linecap="round" fill="none"/>`,front=`<path d="M-14-4Q-12-19 0-19Q12-19 14-4Q6-11 0-11Q-6-11-14-4z" fill="${hc}" ${O}/>`;
+ if(hair===2)back=`<circle cx="0" cy="-20" r="8" fill="${hc}" ${O}/>`,front=`<path d="M-13-3Q-13-16 0-16Q13-16 13-3Q6-10 0-10Q-6-10-13-3z" fill="${hc}" ${O}/>`;
+ if(hair===3)front=`<path d="M-12.5-4Q-12-15.5 0-15.5Q12-15.5 12.5-4Q0-9-12.5-4z" fill="${hc}"/>`;
+ if(hair===4)back=`<rect x="-19" y="-8" width="7" height="32" rx="3" fill="${hc}" ${O}/><rect x="12" y="-8" width="7" height="32" rx="3" fill="${hc}" ${O}/>`,front=`<path d="M-14-2Q-14-17 0-17Q14-17 14-2Q0-12-14-2z" fill="${hc}" ${O}/>`;
+ if(hair===5)front=`<path d="M-6-11Q-2-14 3-12" stroke="#ffffff88" stroke-width="2" fill="none"/>`;
+ if(hair===6)front=`<path d="M-15-3Q-16-23 0-22Q16-23 15-3Q0-10-15-3z" fill="${sh2}" ${O}/><circle cx="9" cy="-21" r="5" fill="${sh2}" ${O}/>`;
+ if(hair===7)back=`<circle cx="16" cy="-10" r="7" fill="${hc}" ${O}/>`,front=`<path d="M-13-3Q-12-17 2-16Q14-15 13-3Q2-11-13-3z" fill="${hc}" ${O}/>`;
+ if(acc===0)ac=`<g fill="none" stroke="#120624" stroke-width="1.6"><circle cx="-5" cy="1" r="4.2"/><circle cx="5" cy="1" r="4.2"/><path d="M-0.8 1h1.6"/></g>`;
+ if(acc===1)ac=`<circle cx="-13" cy="7" r="3.6" fill="none" stroke="#ffd23f" stroke-width="1.8"/><circle cx="13" cy="7" r="3.6" fill="none" stroke="#ffd23f" stroke-width="1.8"/>`;
+ if(acc===2&&hair!==6&&hair!==0&&hair!==8)ac=`<path d="M-14-2Q-14-19 0-19Q14-19 14-2" fill="none" stroke="#120624" stroke-width="3"/><rect x="-17" y="-4" width="6" height="9" rx="2" fill="${sh2}" ${O}/><rect x="11" y="-4" width="6" height="9" rx="2" fill="${sh2}" ${O}/>`;
+ if(acc===3&&[3,5,2].includes(hair))ac=`<path d="M-13-6Q-13-19 0-19Q13-19 13-6z" fill="${sh2}" ${O}/><path d="M6-7h14" stroke="#120624" stroke-width="4" stroke-linecap="round"/>`;
+ return `<circle r="30" fill="${bg}"/>${back}<path d="M-23 34Q-23 16 0 16Q23 16 23 34z" fill="${sh}" ${O}/><rect x="-4" y="9" width="8" height="9" fill="${sk}"/><ellipse cx="0" cy="0" rx="12.5" ry="14.5" fill="${sk}" ${O}/>${front}<ellipse cx="-4.6" cy="1" rx="2.7" ry="2.3" fill="#fff"/><ellipse cx="4.6" cy="1" rx="2.7" ry="2.3" fill="#fff"/><circle cx="-4.2" cy="1.3" r="1.5" fill="#120624"/><circle cx="5" cy="1.3" r="1.5" fill="#120624"/><path d="M-4 7.5Q0 10.5 4 7.5" stroke="#ffd9c2" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85"/>${ac}`;
+}
+const youFace=`<circle r="40" fill="#ffd23f" stroke="#120624" stroke-width="4"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return`<path d="M${(44*Math.cos(a)).toFixed(1)} ${(44*Math.sin(a)).toFixed(1)}L${(52*Math.cos(a)).toFixed(1)} ${(52*Math.sin(a)).toFixed(1)}" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/>`}).join('')}<path d="M-22-6h44v4q-2 10-12 10t-10-8h0q0 8-10 8t-12-10z" fill="#120624"/><path d="M-12 12Q0 20 12 12" stroke="#120624" stroke-width="3.5" fill="none" stroke-linecap="round"/><text y="33" text-anchor="middle" font-family="Bungee,Impact" font-size="11" fill="#120624">YOU</text>`;
+
+// ---------- state ----------
+let state=null;
+const ui={sel:null,armed:null,msg:''};
+const res=id=>({id,cap:CH[id][4],fz:0,rest:false});
+function mkPlayer(name,cpu){return{name,cpu,slots:{},you:{gifts:shuffle(GK).slice(0,2),cap:2,need:'plate',rest:false},rests:2,score:0,weeks:[]}}
+function newGame(mode){
+ const deck=shuffle([...CH.keys()]);
+ const players=mode==='solo'?[mkPlayer('You',false)]:mode==='cpu'?[mkPlayer('You',false),mkPlayer('Deacon Marvin',true)]:[mkPlayer('Player 1',false),mkPlayer('Player 2',false)];
+ players.forEach(p=>{const s=rint(6);p.slots['1-'+s]=res(deck.pop());p.slots['2-'+((s+2+rint(3))%6)]=res(deck.pop())});
+ state={mode,week:0,weeks:10,players,deck,order:[0],turn:0,cur:0,view:0,lineup:[],ev:-1,titles:shuffle(TITLES).slice(0,10),phase:'turn',acted:false,rested:false,undo:null,recap:null,ad:0,recorded:false};
+ ui.sel=null;ui.armed=null;
+ startWeek();
+}
+function startWeek(){
+ state.week++;let e;do{e=rint(EV.length)}while(e===state.ev);state.ev=e;
+ const ev=EV[e].id;
+ state.players.forEach(p=>{p.you.rest=false;const pool=GK.filter(g=>!p.you.gifts.includes(g));p.you.need=ev==='car'?'ride':pick(pool)});
+ const n=state.players.length===1?3:4;state.lineup=[];
+ while(state.lineup.length<n&&state.deck.length)state.lineup.push(state.deck.pop());
+ const f=state.players.length===1?0:(state.week-1)%2;
+ state.order=state.players.length===1?[0]:[f,1-f];state.turn=0;
+ beginTurn(true);
+}
+function beginTurn(first){
+ const pi=state.order[state.turn];state.cur=pi;state.view=pi;state.acted=false;state.rested=false;ui.sel=null;
+ const p=state.players[pi];
+ state.undo=JSON.stringify({p,lineup:state.lineup});
+ if(p.cpu){cpuTurn(p);return endTurn()}
+ state.phase=(state.mode==='pp'&&!(first&&state.week===1&&state.turn===0))?'pass':'turn';
+ render();
+}
+function endTurn(){state.turn++;if(state.turn<state.order.length)beginTurn(false);else resolveWeek()}
+
+// who helps who: bipartite matching, inner ring folks get first dibs
+function compute(p){
+ const ev=EV[state.ev]?.id;
+ const nodes=[{key:'0',r:0,gifts:p.you.gifts,cap:p.you.cap,need:p.you.need,rest:p.you.rest}];
+ for(const[k,m]of Object.entries(p.slots)){const r=+k[0],c=CH[m.id];nodes.push({key:k,r,gifts:c[2],cap:m.cap,need:ev==='first'&&r===3?'form':c[3],rest:m.rest})}
+ const capOf=n=>{if(n.rest)return 0;let c=n.cap;if(ev==='flu')c=Math.max(1,c-1);if(ev==='cookout'&&n.gifts.includes('plate'))c++;if(ev==='revival'&&n.gifts.includes('ear'))c++;if(ev==='block'&&n.r===1)c++;if(ev==='heat'&&n.r===3)c=0;return c};
+ const units=[];nodes.forEach(n=>{for(let i=0;i<capOf(n);i++)units.push(n)});
+ const needers=nodes.filter(n=>!n.rest).map(n=>({n,pts:n.r===0?3:4-n.r})).sort((a,b)=>b.pts-a.pts);
+ const reach=(a,b)=>near(a.key,b.key)||(ev==='chat'&&a.r===b.r&&a.r>0);
+ const edges=needers.map(x=>units.map((u,i)=>u!==x.n&&u.gifts.includes(x.n.need)&&reach(u,x.n)?i:-1).filter(i=>i>=0));
+ const mU=units.map(()=>-1);
+ const aug=(j,seen)=>{for(const u of edges[j]){if(seen[u])continue;seen[u]=1;if(mU[u]<0||aug(mU[u],seen)){mU[u]=j;return true}}return false};
+ needers.forEach((x,j)=>aug(j,{}));
+ const met=new Set(),beams=[];
+ mU.forEach((j,u)=>{if(j>=0){met.add(needers[j].n.key);beams.push({from:units[u].key,to:needers[j].n.key,g:needers[j].n.need})}});
+ let pts=0;needers.forEach(x=>{if(met.has(x.n.key))pts+=x.pts+(ev==='payday'?1:0)});
+ const needOf={};nodes.forEach(n=>needOf[n.key]=n.need);
+ return{beams,met,unmet:needers.filter(x=>!met.has(x.n.key)).map(x=>x.n.key),pts,metN:met.size,total:needers.length,needOf};
+}
+
+// Deacon Marvin: means well, plans greedily, wears a three-piece suit to the mailbox
+function cpuTurn(p){
+ const empties=ALL.filter(k=>!p.slots[k]);let best=null,bv=-1e9;
+ const div=q=>new Set(Object.values(q.slots).flatMap(m=>CH[m.id][2])).size;
+ state.lineup.forEach((id,i)=>empties.forEach(k=>{
+  const q=JSON.parse(JSON.stringify(p));q.slots[k]=res(id);const R=compute(q);
+  const v=R.pts+div(q)*.6-R.unmet.length*.4+Math.random()*.8;
+  if(v>bv){bv=v;best=[i,k]}
+ }));
+ if(best){p.slots[best[1]]=res(state.lineup[best[0]]);state.lineup.splice(best[0],1)}
+ if(p.rests>0&&state.week>=3){const R=compute(p);const c=R.unmet.filter(k=>k!=='0'&&p.slots[k].fz>=1);if(c.length){p.slots[c[0]].rest=true;p.rests--}}
+}
+
+function resolveWeek(){
+ const recap=[];
+ state.players.forEach(p=>{
+  const R=compute(p),notes=[];let restUsed=p.you.rest;
+  p.score+=R.pts;
+  for(const k of Object.keys(p.slots)){
+   const m=p.slots[k];if(!m)continue;const nm=CH[m.id][0];
+   if(m.rest){restUsed=true;m.rest=false;m.cap=Math.min(3,m.cap+1);m.fz=0;notes.push(`${nm} took a rest week and came back able to help ${m.cap}.`);continue}
+   if(R.met.has(k)){m.fz=0;continue}
+   m.fz++;
+   if(m.fz<2){notes.push(`${nm} went without ${G[R.needOf[k]][0]}. Feeling stretched.`);continue}
+   const r=+k[0],s=+k[2];delete p.slots[k];m.fz=0;
+   if(r<3){let t=`${r+1}-${s}`;if(p.slots[t]){const e=ALL.filter(x=>+x[0]===r+1&&!p.slots[x]);t=e.length?pick(e):null}
+    if(t){p.slots[t]=m;notes.push(`${nm} drifted out to the ${RN[r+1]} orbit to catch their breath.`)}else{p.slots[k]=m;m.fz=1;notes.push(`${nm} wanted some space but the next ring is full. Still stretched.`)}}
+   else{state.deck.unshift(m.id);notes.push(`${nm} moved in with their cousin across town for a while. Door stays open.`)}
+  }
+  if(p.you.rest){p.you.cap=Math.min(3,p.you.cap+1);notes.push('You took a rest week. Rest is a strategy.')}
+  else if(!R.met.has('0'))notes.push(`Nobody near you had ${G[p.you.need][0]} this week. Noted for next episode.`);
+  p.you.rest=false;
+  p.weeks.push({pts:R.pts,met:R.metN,total:R.total,rest:restUsed});
+  recap.push({name:p.name,pts:R.pts,met:R.metN,total:R.total,notes});
+ });
+ state.deck.unshift(...state.lineup);state.lineup=[];
+ state.recap=recap;state.ad=rint(ADS.length);state.phase='recap';ui.sel=null;render();
+}
+function nextEpisode(){if(state.week>=state.weeks){state.phase='end';record();render()}else startWeek()}
+
+// ---------- player actions ----------
+const me=()=>state.players[state.cur];
+function invite(i,k){if(state.acted||me().slots[k]||k==='0')return;me().slots[k]=res(state.lineup[i]);state.lineup.splice(i,1);state.acted=true;ui.sel=null;ui.msg=`${CH[me().slots[k].id][0]} moved into the ${RN[+k[0]]} orbit.`;render()}
+function move(a,b){if(state.acted||a==='0'||b==='0'||!near(a,b))return;const s=me().slots;const x=s[a],y=s[b];s[b]=x;if(y)s[a]=y;else delete s[a];state.acted=true;ui.sel=null;ui.msg=y?`${CH[x.id][0]} and ${CH[y.id][0]} swapped spots.`:`${CH[x.id][0]} moved over.`;render()}
+function rest(k){const p=me();if(state.rested||p.rests<=0)return;if(k==='0')p.you.rest=true;else p.slots[k].rest=true;p.rests--;state.rested=true;ui.msg='Rest week booked. Rest is a strategy.';render()}
+function undo(){const u=JSON.parse(state.undo);state.players[state.cur]=u.p;state.lineup=u.lineup;state.acted=false;state.rested=false;ui.sel=null;ui.msg='Rewound the tape.';render()}
+
+function tapSlot(k){
+ if(state.phase!=='turn'||state.view!==state.cur)return;
+ const p=me(),occ=k==='0'||!!p.slots[k];
+ if(ui.sel?.t==='card'){if(!occ){invite(ui.sel.i,k);return}}
+ if(ui.sel?.t==='move'){if(k!==ui.sel.k&&k!=='0'&&near(ui.sel.k,k)){move(ui.sel.k,k);return}}
+ if(occ){ui.sel={t:'res',k};ui.msg=''}else{ui.sel=null;ui.msg=state.acted?'You already made your move this episode. End your turn when ready.':'Pick a neighbor at the door first, then tap an empty slot.'}
+ render();
+}
+
+// ---------- render ----------
+function render(){renderBoard();renderPanel();renderRoster();renderModal();renderStats();
+ document.querySelectorAll('.modes .btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===state.mode))}
+
+function renderBoard(){
+ const p=state.players[state.view],live=state.phase==='turn'&&state.view===state.cur,R=compute(p);
+ const sel=live?ui.sel:null;
+ let targets=new Set();
+ if(sel?.t==='card')ALL.forEach(k=>{if(!p.slots[k])targets.add(k)});
+ if(sel?.t==='move')adj(sel.k).forEach(k=>{if(k!=='0')targets.add(k)});
+ let h=`<defs><clipPath id="cp"><circle r="29"/></clipPath></defs>`;
+ // stars in the screen, placed by hand. by a hand. this hand.
+ h+=[[-250,-230],[230,-250],[-260,120],[250,180],[-120,-262],[140,250],[-230,250],[262,-40]].map(([x,y],i)=>`<path d="M${x} ${y-7}L${x+2} ${y-2}L${x+7} ${y}L${x+2} ${y+2}L${x} ${y+7}L${x-2} ${y+2}L${x-7} ${y}L${x-2} ${y-2}z" fill="${i%2?'#ffd23f':'#7fe9ff'}"/>`).join('');
+ for(let r=3;r>=1;r--)h+=`<circle r="${RAD[r]}" fill="none" stroke="#120624" stroke-width="10"/><circle r="${RAD[r]}" fill="none" stroke="${['','#ff3d9a','#23e0ff','#ffd23f'][r]}" stroke-width="4" stroke-dasharray="${r===2?'14 8':r===3?'4 8':'none'}"/>`;
+ for(let r=1;r<=3;r++){const a=-60*Math.PI/180,x=RAD[r]*Math.cos(a),y=RAD[r]*Math.sin(a);h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-22" y="-10" width="44" height="20" rx="10" fill="#120624"/><text y="5" text-anchor="middle" font-family="Bungee,Impact" font-size="11" fill="#fff6e0">${4-r} PT${r<3?'S':''}</text></g>`}
+ R.beams.forEach(b=>{const[a,c]=[P(b.from),P(b.to)];h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}" stroke="#120624" stroke-width="11" stroke-linecap="round"/><line x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}" stroke="${G[b.g][1]}" stroke-width="6" stroke-linecap="round"/>`});
+ const badge=(need,ok,x,y)=>`<g transform="translate(${x} ${y})"><circle r="12" fill="${G[need][1]}" stroke="${ok?'#120624':'#ff2e4d'}" stroke-width="${ok?3:4}"/><g transform="scale(1.15)" fill="none" stroke="#120624" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[need]}</g></g>`;
+ const gifts=(gs,rr)=>gs.map((g,i)=>{const a=(200+i*34)*Math.PI/180;return`<circle cx="${(rr*Math.cos(a)).toFixed(1)}" cy="${(rr*Math.sin(a)).toFixed(1)}" r="7" fill="${G[g][1]}" stroke="#120624" stroke-width="2.5"/>`}).join('');
+ // center
+ {const ok=R.met.has('0')||p.you.rest;const isSel=sel&&sel.k==='0';
+  h+=`<g class="slot" tabindex="${live?0:-1}" role="button" data-k="0" aria-label="You. Give ${p.you.gifts.map(g=>G[g][0]).join(' and ')}. Need ${G[p.you.need][0]}${p.you.rest?', resting':ok?', met':', not met yet'}">
+  <circle class="foc" r="56" fill="none"/>${isSel?'<circle r="56" fill="none" stroke="#23e0ff" stroke-width="5"/>':''}${youFace}${p.you.rest?'<circle r="41" fill="#120624aa"/><text y="6" text-anchor="middle" font-family="Bungee,Impact" font-size="14" fill="#8ff0cf">REST</text>':''}${gifts(p.you.gifts,44)}${badge(p.you.need,ok,30,30)}</g>`}
+ ALL.forEach(k=>{
+  const[x,y]=P(k),m=p.slots[k],isT=targets.has(k),isSel=sel&&sel.k===k;
+  let inner='';let label;
+  if(!m){inner=`<circle r="29" fill="#ffffff10" stroke="${isT?'#ffd23f':'#fff6e066'}" stroke-width="${isT?4:2}" stroke-dasharray="5 5" ${isT?'class="pulse"':''}/>${isT?'<path d="M-8 0h16M0-8v16" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/>':''}`;label=`Empty ${RN[+k[0]]} orbit slot`}
+  else{const c=CH[m.id],need=R.needOf[k],ok=R.met.has(k)||m.rest;
+   inner=`${isT?'<circle r="38" fill="none" stroke="#ffd23f" stroke-width="4" stroke-dasharray="5 5" class="pulse"/>':''}${isSel?'<circle r="38" fill="none" stroke="#23e0ff" stroke-width="5"/>':''}<circle r="31" fill="#120624"/><g clip-path="url(#cp)">${face(m.id,RINGBG[+k[0]])}</g><circle r="29" fill="none" stroke="#120624" stroke-width="3"/>${m.rest?'<circle r="29" fill="#120624b0"/><path d="M4-10a10 10 0 1 0 7 15 8 8 0 0 1-7-15z" fill="#8ff0cf"/>':''}${gifts(c[2],33)}${m.rest?'':badge(need,ok,23,22)}${m.fz?'<path d="M18-34l-6 10h6l-5 9" stroke="#120624" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M18-34l-6 10h6l-5 9" stroke="#ffd23f" stroke-width="3" fill="none" stroke-linecap="round"/>':''}`;
+   label=`${c[0]}, ${RN[+k[0]]} orbit. Gives ${c[2].map(g=>G[g][0]).join(' and ')}. Needs ${G[need][0]}${m.rest?', resting':ok?', met':', not met yet'}${m.fz?', stretched':''}`}
+  h+=`<g class="slot" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" tabindex="${live?0:-1}" role="button" data-k="${k}" aria-label="${esc(label)}"><circle class="foc" r="40" fill="none"/>${inner}</g>`;
+ });
+ $('#board').innerHTML=h;
+ $('#chan').textContent=state.players.length>1?`CH ${state.view+3} · ${state.players[state.view].name.toUpperCase()}`:'CH 3 · ORBIT';
+ $('#rost-h').textContent=state.view===state.cur||state.players.length===1?(state.players.length>1?`Who's in ${state.players[state.view].name==='You'?'your':state.players[state.view].name+'\'s'} orbit`:"Who's in your orbit"):`Peeking at ${state.players[state.view].name}'s orbit`;
+ const peek=$('#peek');
+ if(state.players.length>1&&state.phase==='turn'){const o=1-state.cur;peek.innerHTML=state.view===state.cur?`<button class="btn cyan" id="pk">Peek at ${esc(state.players[o].name)}'s block</button>`:`<button class="btn sun" id="pk">Back to ${state.players[state.cur].name==='You'?'my':esc(state.players[state.cur].name)+'\'s'} block</button>`;$('#pk').onclick=()=>{state.view=state.view===state.cur?o:state.cur;render()}}else peek.innerHTML='';
+}
+
+function renderRoster(){
+ const p=state.players[state.view],R=compute(p);
+ const rows=[[ '0','You',p.you.gifts,p.you.need,R.met.has('0'),p.you.rest,0,p.you.cap]].concat(Object.entries(p.slots).sort().map(([k,m])=>[k,CH[m.id][0],CH[m.id][2],R.needOf[k],R.met.has(k),m.rest,m.fz,m.cap]));
+ $('#roster').innerHTML=rows.map(([k,n,gs,need,ok,rs,fz,cap])=>`<li><span class="dot" style="background:${rs?'#8ff0cf':ok?'#ffd23f':'#ff2e4d'}"></span><span><b>${esc(n)}</b> · ${k==='0'?'center':RN[+k[0]]} · gives ${gs.map(g=>G[g][0]).join('+')} (${cap}) · needs ${G[need][0]}${rs?' · resting':ok?' · covered':' · not covered'}${fz?' · stretched':''}</span></li>`).join('');
+}
+
+function renderPanel(){
+ const p=me(),R=compute(state.players[state.cur]),ev=EV[state.ev];
+ $('#ep-t').textContent=`“${state.titles[state.week-1]||'Finale'}”`;
+ $('#ep-w').textContent=`EPISODE ${state.week} OF ${state.weeks}`;
+ $('#score').innerHTML=state.players.map(q=>`<span>${esc(q.name)}: <b>${q.score}</b></span>`).join('')+`<span>This week so far: <b>+${R.pts}</b> · ${R.metN}/${R.total} covered</span><span>Rest weeks: <b>${p.rests}</b></span>`;
+ $('#fc').innerHTML=`<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="16" fill="#b8743f" stroke="#120624" stroke-width="3"/><ellipse cx="27" cy="29" rx="26" ry="7" fill="none" stroke="#120624" stroke-width="5" transform="rotate(-12 27 29)"/><ellipse cx="27" cy="29" rx="26" ry="7" fill="none" stroke="#ff3d9a" stroke-width="2.5" transform="rotate(-12 27 29)"/><circle cx="22" cy="25" r="2" fill="#120624"/><circle cx="32" cy="25" r="2" fill="#120624"/><path d="M22 32q5 3 10 0" stroke="#120624" stroke-width="2" fill="none"/></svg><div><h3>Auntie Saturn's forecast: ${esc(ev.n)}</h3><p>${esc(ev.t)}</p></div>`;
+ const who=state.players.length>1?`<b>${esc(p.name)}</b>, you're up. `:'';
+ $('#hint').innerHTML=ui.msg?`${who}${esc(ui.msg)} ${state.acted?'End your turn when ready.':''}`:state.acted?`${who}Move made. Hand out a rest week if somebody needs one, then <b>End turn</b>.`:ui.sel?.t==='card'?`${who}Now tap a glowing empty slot to move <b>${esc(CH[state.lineup[ui.sel.i]][0])}</b> in.`:ui.sel?.t==='move'?`${who}Tap a glowing touching slot to move there (or swap).`:`${who}This week you need <b>${G[p.you.need][0]}</b>. Invite one neighbor from the door, <b>or</b> tap a resident to move them. Red-ringed badges are needs nobody near can cover yet.`;
+ // inspector
+ const ins=$('#insp');const s=ui.sel;
+ if(s&&(s.t==='res'||s.t==='move')&&state.phase==='turn'){
+  const k=s.k,isYou=k==='0',m=isYou?null:p.slots[k];
+  if(!isYou&&!m){ins.hidden=true}else{
+  const name=isYou?'You':CH[m.id][0],role=isYou?'The center of this whole orbit':CH[m.id][1],gs=isYou?p.you.gifts:CH[m.id][2],need=R.needOf[k],cap=isYou?p.you.cap:m.cap,resting=isYou?p.you.rest:m.rest;
+  ins.hidden=false;
+  ins.innerHTML=`<h3>${esc(name)}</h3><p><i>${esc(role)}</i></p><p class="chips"><span class="lbl">Gives</span>${gs.map(g=>chip(g)).join('')} <span class="lbl">to ${cap} ${cap>1?'people':'person'}</span></p><p class="chips"><span class="lbl">Needs</span>${chip(need,1)} ${resting?'<b>Resting this week</b>':R.met.has(k)?'<b>Covered</b>':'<b style="color:#c4001f">Not covered yet</b>'}</p>${!isYou&&m.fz?'<p><b>Stretched.</b> Another week without help and they drift outward.</p>':''}<div class="acts">${isYou?'':`<button class="btn cyan" id="mv" ${state.acted?'disabled':''}>${s.t==='move'?'Cancel move':'Move them'}</button>`}<button class="btn sun" id="rs" ${state.rested||p.rests<=0||resting?'disabled':''}>Rest week (${p.rests} left)</button></div>`;
+  const mv=$('#mv');if(mv)mv.onclick=()=>{ui.sel=s.t==='move'?{t:'res',k}:{t:'move',k};ui.msg='';render();if(ui.sel.t==='move')toBoard()};
+  $('#rs').onclick=()=>rest(k);}
+ }else ins.hidden=true;
+ $('#lineup').innerHTML=state.lineup.length?state.lineup.map((id,i)=>{const c=CH[id];return`<button class="nb" data-i="${i}" aria-pressed="${ui.sel?.t==='card'&&ui.sel.i===i}" ${state.acted||state.phase!=='turn'?'disabled':''}><svg viewBox="-31 -31 62 62" aria-hidden="true"><circle r="31" fill="#120624"/><g clip-path="url(#cpl)">${face(id,'#ffe58a')}</g><defs><clipPath id="cpl"><circle r="29"/></clipPath></defs></svg><span><b>${esc(c[0])}</b><small>${esc(c[1])}</small><span class="chips">${c[2].map(g=>chip(g)).join('')}<span class="lbl">to ${c[4]}</span></span><span class="chips" style="margin-top:4px"><span class="lbl">Needs</span>${chip(c[3],1)}</span></span></button>`}).join(''):'<p>The doorstep is empty. Everybody who came by found a spot or headed home.</p>';
+ $('#undo').disabled=!(state.acted||state.rested)||state.phase!=='turn';
+ $('#end').disabled=state.phase!=='turn';
+ $('#end').textContent=state.players.length>1&&state.turn<state.order.length-1?'End turn':'Play the week';
+}
+
+function squares(p){return p.weeks.map(w=>w.total&&w.met===w.total?'🟩':w.met/Math.max(1,w.total)>=.6?'🟨':'🟧').join('')}
+function tier(pct){return pct>=90?['A village with a group chat','Everybody had somebody. Auntie Saturn is fanning herself with pride.']:pct>=75?['The whole block shows up','Some weeks were thin, and the orbit held anyway.']:pct>=55?['Certified cul-de-sac','You built something real. Next run, put the helpers next door to the folks who need them.']:['Small orbit, big heart','A community is a habitat. Rearrange it and run it back. Good enough is a finish line.']}
+function renderModal(){
+ const md=$('#modal'),box=$('#mbox');
+ if(state.phase==='turn'){md.hidden=true;return}
+ md.hidden=false;
+ if(state.phase==='pass'){const p=me();box.innerHTML=`<h2 id="mh">Pass the remote</h2><p>Hand the device to <b>${esc(p.name)}</b>. No peeking at the doorstep until they're holding it.</p><button class="btn pink" id="go">I'm ${esc(p.name)}. Let's go.</button>`;$('#go').onclick=()=>{state.phase='turn';render()};$('#go').focus();return}
+ if(state.phase==='recap'){const ad=ADS[state.ad];
+  box.innerHTML=`<h2 id="mh">Episode ${state.week} recap</h2><p><i>“${esc(state.titles[state.week-1])}”</i></p>${state.recap.map(r=>`<div class="pr"><span>${esc(r.name)}</span><span>+${r.pts} pts · ${r.met}/${r.total} covered</span></div>${r.notes.length?`<ul>${r.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'<p>Everybody covered. Smooth week.</p>'}`).join('')}<div class="ad"><b>We'll be right back.</b> ${esc(ad[0])}: ${esc(ad[1])}</div><p><button class="btn pink" id="go">${state.week>=state.weeks?'Roll the finale':'Next episode'}</button></p>`;
+  $('#go').onclick=nextEpisode;$('#go').focus();return}
+ if(state.phase==='end'){
+  const ps=state.players,main=ps[0];
+  const tot=main.weeks.reduce((a,w)=>a+w.total,0),met=main.weeks.reduce((a,w)=>a+w.met,0),pct=Math.round(100*met/Math.max(1,tot));const[t1,t2]=tier(pct);
+  let vs='';if(ps.length>1){const[a,b]=ps;vs=a.score===b.score?`<p><b>A tie.</b> Two blocks, same energy. Combine them and start a co-op.</p>`:`<p><b>${esc(a.score>b.score?a.name:b.name)}</b> takes the episode${state.mode==='cpu'&&b.score>a.score?'. Deacon Marvin says good game and offers you a peppermint':''}.</p>`}
+  box.innerHTML=`<h2 id="mh">${esc(t1)}</h2><p>${esc(t2)}</p>${ps.map(p=>`<div class="pr"><span>${esc(p.name)}</span><span class="squares" aria-label="weekly results">${squares(p)}</span><span>${p.score} pts</span></div>`).join('')}<p>${ps.length>1?esc(main.name)+': ':''}<b>${pct}%</b> of needs covered across ten episodes, ${main.weeks.filter(w=>w.rest).length} rest weeks taken. Rest is a strategy.</p>${vs}<div class="acts"><button class="btn sun" id="cp">Copy my results</button><button class="btn pink" id="again">Run it back</button></div><p id="cpm" aria-live="polite"></p>`;
+  $('#cp').onclick=async()=>{const txt=`ORBIT! 🪐 ${state.mode==='solo'?'Solo':state.mode==='cpu'?'vs Deacon Marvin':'Pass & play'}\n${t1}\n${main.score} pts · ${pct}% covered\n${squares(main)}\nrest weeks: ${main.weeks.filter(w=>w.rest).length} 🌙\nrest is a strategy`;try{await navigator.clipboard.writeText(txt);$('#cpm').textContent='Copied. Go brag.'}catch(e){$('#cpm').textContent=txt}};
+  $('#again').onclick=()=>{newGame(state.mode)};$('#again').focus();
+ }
+}
+
+// ---------- stats ----------
+const SKEY='orbit-v1';
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function loadStats(){try{return JSON.parse(localStorage.getItem(SKEY))||{}}catch(e){return{}}}
+function record(){if(state.recorded)return;state.recorded=true;const s=loadStats();s.played=(s.played||0)+1;s.best=Math.max(s.best||0,state.players[0].score);s.days=[...new Set([...(s.days||[]),today()])].slice(-400);if(state.mode==='cpu'&&state.players[0].score>state.players[1].score)s.wins=(s.wins||0)+1;try{localStorage.setItem(SKEY,JSON.stringify(s))}catch(e){}}
+function renderStats(){const s=loadStats();$('#stats').innerHTML=`<div><b>${s.best||0}</b><span>best score</span></div><div><b>${s.played||0}</b><span>seasons played</span></div><div><b>${(s.days||[]).length}</b><span>days tuned in</span></div>`}
+
+// ---------- wiring ----------
+$('#board').addEventListener('click',e=>{const g=e.target.closest('.slot');if(g)tapSlot(g.dataset.k)});
+$('#board').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.slot');if(g){e.preventDefault();const k=g.dataset.k;tapSlot(k);const n=$(`#board .slot[data-k="${k}"]`);n&&n.focus()}});
+$('#lineup').addEventListener('click',e=>{const b=e.target.closest('.nb');if(!b||b.disabled)return;const i=+b.dataset.i;ui.sel=ui.sel?.t==='card'&&ui.sel.i===i?null:{t:'card',i};ui.msg='';render();if(ui.sel)toBoard()});
+$('#undo').onclick=undo;
+$('#end').onclick=()=>{ui.msg='';ui.sel=null;endTurn()};
+document.querySelectorAll('.modes .btn').forEach(b=>b.onclick=()=>{
+ const m=b.dataset.m,busy=state&&state.phase!=='end'&&(state.week>1||state.acted);
+ if(busy&&ui.armed!==m){ui.armed=m;ui.msg=`Tap “${b.textContent}” again to start a new season. This one will be lost.`;render();return}
+ ui.armed=null;ui.msg='';newGame(m);
+});
+
+window.claude?.hot?.snapshot?.(()=>state);
+const start=d=>{if(d&&d.players&&d.phase)state=d;else newGame('solo');render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+<p style="position:relative;margin:0;padding:14px 16px 22px;text-align:center;background:#1f0d4a;color:#fff;font:700 16px/1.6 Karla,Nunito,system-ui,sans-serif"><a href="https://arcade.neuroscouts.org/" style="color:inherit">Back to the Daily Arcade</a> &nbsp; <a href="https://neuroscouts.org" style="color:inherit">Made by NeuroScouts</a></p>
+</body></html>

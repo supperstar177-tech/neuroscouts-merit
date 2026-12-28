@@ -1,0 +1,448 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Brain Budget</title>
+<meta name="claude:search" content="The Brain Budget is a cooperative 1970s public-television card game where a household of housemates shares one week of chores, meals, paperwork and appointments while each person's capacity rises and falls every morning. Players spend capacity like a bank passbook balance, split tasks by body doubling, call things good enough, reschedule, take rest days that earn interest, and try to keep the household pressure gauge low. Solo or together on one device. Looks like a credit union passbook and a community TV broadcast in avocado, harvest gold and burnt orange.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,700..900,100,1&family=IBM+Plex+Mono:wght@400;600&family=Karla:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* The Brain Budget. Soul Capacity Credit Union, est. 1974. Member FDIC (Feelings Deposit Insurance Corp).
+   Colors straight off a 1976 kitchen: avocado, harvest gold, burnt orange, wood paneling, mint ledger paper. */
+:root{color-scheme:light;--av:#4b5a1e;--avd:#323d12;--gold:#e8a91f;--org:#cf5a22;--brn:#4a2a17;--brl:#7a4a2a;--mint:#e9f1dc;--line:#bcd3a8;--ink:#20180f;--red:#b0301c;--teal:#2c7a72;
+--h:'Fraunces','Cooper Black','Georgia',serif;--m:'IBM Plex Mono','Courier New',monospace;--b:'Karla',system-ui,sans-serif}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--av);color:var(--ink);font:16px/1.5 var(--b);overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:var(--h);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:900;line-height:1.02;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding-block:clamp(16px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.stripes{height:30px;background:linear-gradient(var(--gold) 0 33%,var(--org) 33% 66%,var(--brn) 66%)}
+.btn{min-height:48px;padding:10px 20px;border:3px solid var(--ink);border-radius:999px;background:var(--gold);color:var(--ink);font-weight:800;font-size:16px;box-shadow:0 4px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.o{background:var(--org);color:#fff8ea}.btn.p{background:var(--mint)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+
+/* ---------- STATION IDENT / TITLE ---------- */
+.ident{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,40px);align-items:center}
+.ch{display:inline-flex;align-items:center;gap:10px;font-family:var(--m);color:var(--mint);font-size:15px}
+.ch i{width:44px;height:44px;border-radius:50%;background:var(--org);border:3px solid var(--gold);display:grid;place-items:center;font-style:normal;font-family:var(--h);font-weight:900;font-size:22px;color:#fff8ea}
+.t1{font-size:clamp(50px,10vw,112px);color:var(--gold);margin-top:10px;text-shadow:4px 4px 0 var(--org),8px 8px 0 var(--brn)}
+.t1 small{display:block;font-size:.42em;color:var(--mint);text-shadow:none;letter-spacing:.01em}
+.lede{color:var(--mint);font-size:18px;max-width:34ch;margin:16px 0 0}
+.teller{background:var(--brl);border:6px solid var(--brn);border-radius:120px 120px 10px 10px;padding:14px 14px 0;box-shadow:0 10px 0 var(--avd);position:relative;background-image:repeating-linear-gradient(90deg,#00000014 0 3px,transparent 3px 22px)}
+.teller svg{display:block;width:100%;border-radius:100px 100px 0 0}
+.teller .plate{background:var(--gold);border:3px solid var(--brn);font-family:var(--m);font-weight:600;text-align:center;padding:6px;margin:0 -14px;font-size:14px}
+.sticker{position:absolute;left:-14px;top:30px;background:#fff8ea;border:3px dashed var(--org);border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font-family:var(--m);font-size:10.5px;line-height:1.2;transform:rotate(-14deg);padding:10px}
+.book{background:var(--mint);border:4px solid var(--brn);border-radius:10px;margin-top:26px;padding:clamp(16px,3vw,28px);box-shadow:0 8px 0 var(--avd);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+.book h2{font-size:28px;color:var(--brn)}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.mode{min-height:84px;text-align:left;background:#fffdf3;border:3px solid var(--brn);border-radius:12px;padding:12px 14px}
+.mode b{display:block;font-family:var(--h);font-weight:900;font-size:19px;font-variation-settings:"SOFT" 100}
+.mode small{display:block;font-size:15px;line-height:1.3}
+.mode[aria-pressed=true]{background:var(--gold);box-shadow:0 4px 0 var(--brn)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.row label{font-weight:800}
+.seg{display:flex;gap:6px}.seg button{width:48px;height:48px;border:3px solid var(--brn);border-radius:10px;background:#fffdf3;font-weight:800}
+.seg button[aria-pressed=true]{background:var(--brn);color:var(--gold)}
+.row input{font:16px var(--m);min-height:44px;padding:8px 10px;border:2px solid var(--brn);border-radius:8px;width:140px;background:#fffdf3}
+details{margin-top:14px;border-top:2px dashed var(--brl);padding-top:10px}
+summary{font-family:var(--h);font-weight:900;font-size:19px;min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--brn)}
+details li{margin:6px 0}
+.stats{font-family:var(--m);font-size:14px;margin-top:12px}
+.pledge{color:var(--mint);font-family:var(--m);font-size:14px;text-align:center;margin:24px 0 0}
+.pledge a{color:var(--gold)}
+
+/* ---------- THE WEEK ---------- */
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--mint)}
+.top h2{font-size:clamp(26px,4vw,40px);color:var(--gold);flex:1 1 260px}
+.top h2 small{display:block;font-family:var(--m);font-weight:400;font-size:14px;color:var(--mint)}
+.days{display:flex;gap:4px}
+.days span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--m);font-size:12px;border:2px solid var(--gold);color:var(--gold)}
+.days span.now{background:var(--gold);color:var(--ink)}.days span.g{background:#7fb05a;color:var(--ink)}.days span.y{background:var(--gold);color:var(--ink);opacity:.6}.days span.r{background:var(--org);color:#fff}
+.gauge{display:flex;align-items:center;gap:8px;background:var(--brn);border-radius:999px;padding:6px 12px;font-family:var(--m);font-size:13px}
+.gauge i{width:16px;height:16px;border-radius:50%;background:#ffffff22;border:2px solid var(--gold)}
+.gauge i.on{background:var(--org)}
+.say{background:var(--brn);color:#fff8ea;border-left:8px solid var(--gold);padding:10px 14px;margin:14px 0;font-size:16px;min-height:44px;border-radius:4px}
+.say b{font-family:var(--m);color:var(--gold);font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.panel{background:var(--mint);border:4px solid var(--brn);border-radius:10px;padding:14px;background-image:repeating-linear-gradient(transparent 0 27px,var(--line) 27px 28px)}
+.panel h3{font-size:22px;color:var(--brn);margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.panel h3 small{font-family:var(--m);font-weight:400;font-size:13px}
+.acct{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fffdf3;border:2px solid var(--brn);border-radius:10px;padding:8px 10px;margin-bottom:10px;text-align:left;width:100%}
+.acct.pick{outline:4px solid var(--org);outline-offset:-2px;background:#fff1cf}
+.acct.res{background:#dde6f3}
+.acct .nm{font-weight:800;line-height:1.15}
+.acct .nm small{display:block;font-weight:400;font-size:13px;color:#5a4a3a}
+.acct .bal{font-family:var(--h);font-weight:900;font-size:34px;line-height:1;text-align:right;font-variation-settings:"SOFT" 100}
+.acct .bal.neg{color:var(--red)}
+.acct .bal small{display:block;font-family:var(--m);font-weight:400;font-size:11px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.tg{font-size:12px;font-family:var(--m);border-radius:4px;padding:1px 6px;border:1.5px solid var(--ink)}
+.wx{font-size:13px;font-family:var(--m);color:var(--brl)}
+.bills{display:grid;gap:8px}
+.bill{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:#fffdf3;border:2px solid var(--brn);border-left-width:10px;border-radius:6px;padding:8px 10px;width:100%;min-height:56px}
+.bill[aria-pressed=true]{background:var(--gold);box-shadow:0 4px 0 var(--brn)}
+.bill .ty{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink)}
+.bill .bn{font-weight:800;line-height:1.2}
+.bill .bn small{display:block;font-weight:400;font-size:13px}
+.bill .cs{font-family:var(--h);font-weight:900;font-size:24px;text-align:right;line-height:1}
+.bill .cs small{display:block;font-family:var(--m);font-weight:400;font-size:11px}
+.flag{font-family:var(--m);font-size:11px;padding:0 5px;border-radius:3px;margin-left:4px;vertical-align:2px}
+.flag.e{background:var(--red);color:#fff}.flag.l{background:var(--org);color:#fff}.flag.r{background:var(--teal);color:#fff}
+.paid{opacity:.5;text-decoration:line-through}
+.tray{background:var(--brn);color:#fff8ea;border-radius:10px;padding:12px;margin-top:10px}
+.tray p{margin:0 0 8px;font-size:15px}
+.tray .payers{display:flex;flex-wrap:wrap;gap:8px}
+.payer{min-height:48px;border:3px solid var(--gold);border-radius:10px;background:#fff8ea;color:var(--ink);padding:6px 12px;font-weight:800;text-align:left}
+.payer small{display:block;font-family:var(--m);font-weight:400;font-size:12px}
+.payer.warn{border-color:var(--org);background:#ffe1cc}
+.payer[aria-pressed=true]{background:var(--gold)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tool{min-height:44px;border:2px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold);padding:6px 14px;font-weight:800}
+.tool[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.tool[disabled]{opacity:.35;cursor:not-allowed}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:16px}
+.ledger{font-family:var(--m);font-size:13px;color:var(--mint);margin-top:12px}
+.ledger div{border-bottom:1px dashed #ffffff33;padding:3px 0}
+
+/* ---------- MORNING + STATEMENT ---------- */
+.card{background:var(--mint);border:4px solid var(--brn);border-radius:12px;padding:clamp(16px,4vw,34px);max-width:780px;margin:0 auto;box-shadow:0 10px 0 var(--avd);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+.card h2{font-size:clamp(32px,6vw,54px);color:var(--brn)}
+.mrow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:2px dashed var(--line);padding:8px 0}
+.mrow b{font-family:var(--h);font-weight:900;font-size:28px}
+.stamp{display:inline-block;border:4px double var(--red);color:var(--red);font-family:var(--m);font-weight:600;padding:6px 12px;transform:rotate(-6deg);margin:6px 0 10px;font-size:15px}
+.stamp.g{border-color:var(--teal);color:var(--teal)}
+.tot{display:grid;grid-template-columns:minmax(0,1fr) auto;font-family:var(--m);font-size:16px;gap:4px 12px;margin:14px 0}
+.tot b{font-family:var(--h);font-weight:900;font-size:22px;text-align:right}
+.tot .sum{border-top:3px double var(--brn);padding-top:6px;font-size:18px}
+.aff{background:var(--gold);border:3px solid var(--brn);border-radius:10px;padding:12px 14px;font-size:18px;margin:16px 0}
+.sq{font-size:26px;letter-spacing:2px}
+textarea{width:100%;min-height:110px;font:15px var(--m);margin-top:10px}
+.cp{font-family:var(--m);font-size:14px}
+
+@media(max-width:760px){
+ .ident{grid-template-columns:1fr}.teller{max-width:360px}
+ .modes{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
+ .days span{width:30px;height:30px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="app"></div>
+
+<script>
+{
+/* five kinds of bills, each with its own color and a tiny drawing */
+const TY={home:['Home','#7fb05a'],food:['Food','#e8a91f'],admin:['Admin','#8fb4d9'],body:['Body','#e88a8a'],ppl:['People','#c79be0']};
+const TI={
+ home:'<path d="M4 12l8-7 8 7v8H4z" fill="#20180f"/><rect x="10" y="14" width="4" height="6" fill="#fffdf3"/>',
+ food:'<path d="M4 11h16a8 8 0 0 1-16 0z" fill="#20180f"/><path d="M9 4c0 2 2 2 2 4M14 4c0 2 2 2 2 4" stroke="#20180f" stroke-width="1.6" fill="none"/>',
+ admin:'<rect x="6" y="3" width="12" height="18" rx="1" fill="#20180f"/><path d="M9 8h6M9 12h6M9 16h4" stroke="#fffdf3" stroke-width="1.6"/>',
+ body:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z" fill="#20180f"/>',
+ ppl:'<circle cx="9" cy="9" r="3.2" fill="#20180f"/><circle cx="16" cy="10" r="2.6" fill="#20180f"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6zM13 20c0-3 1-5 3-5s5 2 5 5z" fill="#20180f"/>'
+};
+const tyIcon=k=>`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">${TI[k]}</svg>`;
+
+/* the bills. c = capacity cost, e = essential (skip it and pressure goes up) */
+const BILLS=[
+ ['food','Cook dinner',3],['food','Eat lunch (any lunch counts)',1,1],['food','Grocery pickup order',2],['food','Pack the leftovers',1],['food','Make Sunday greens',3],
+ ['home','Dishes from the last two days',2],['home','Laundry, wash AND fold',3],['home','Take the trash down',1],['home','Clean the bathroom',3],['home','Find the floor of the bedroom',2],
+ ['admin','Answer that one email',1],['admin','Benefits renewal paperwork',3],['admin','Pay the light bill',2,1],['admin','Refill on the pharmacy app',1,1],['admin','Fill out the school form',2],
+ ['body','Take meds',1,1],['body','Shower and lotion',2],['body','Dentist appointment',3],['body','Drink actual water',1],['body','Go outside for ten minutes',1],
+ ['ppl','Text back the group chat',1],['ppl','Show up to the cookout',3],['ppl','Check on Grandma',2],['ppl','Pharmacy wants a phone call (or use the web form)',2],['ppl','Return a borrowed casserole dish',1]
+];
+/* the housemates. every one of them is good at something and has something that costs extra */
+const CREW=[
+ {n:'Keisha',a:'Spreadsheet Auntie',b:5,s:'admin',w:'ppl',look:{sk:'#7a4a2c',hr:'puff',hc:'#1d140c',acc:'glasses'}},
+ {n:'Marcus',a:'Mr. Kitchen',b:4,s:'food',w:'admin',look:{sk:'#5a3520',hr:'fade',hc:'#1d140c',acc:'beard'}},
+ {n:'Jo',a:'The Night Owl (they/them)',b:4,s:'home',w:'body',look:{sk:'#a86b45',hr:'locs',hc:'#2b1a10',acc:'none'}},
+ {n:'Tasha',a:'Hype Woman',b:4,s:'ppl',w:'home',look:{sk:'#8a5634',hr:'braids',hc:'#3a2216',acc:'hoops'}},
+ {n:'Lil Ray',a:'The Little Cousin',b:4,s:'body',w:'food',look:{sk:'#6b3e24',hr:'curls',hc:'#1d140c',acc:'cap'}},
+ {n:'Nana Pearl',a:'Retired, Not Tired',b:3,s:'ppl',w:'admin',look:{sk:'#5e3a26',hr:'silver',hc:'#d8d4cc',acc:'glasses'}},
+ {n:'Dev',a:'Hyperfocus Hero',b:4,s:'admin',w:'home',look:{sk:'#b47a4e',hr:'fade',hc:'#2b1a10',acc:'headphones'}}
+];
+/* the morning weather. nobody picks this part */
+const WX=[['Slept like a baby',2],['Good hair day',1],['Sun is out',1],['Somebody made coffee',1],['Regular day',0],['Regular day',0],['Rain all day',-1],['Hyperfocus hangover',-1],['Body said no',-2],['Group chat drama',-1],['Social hangover',-2],['Dreamed about school again',-1]];
+
+const app=document.getElementById('app');
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[rnd(a.length)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const DAYL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const MAXP=6;
+
+/* little portraits. drawn soft on purpose: real faces, no cartoon lips */
+function face(l,sz=48){
+ const hair={
+  puff:`<circle cx="32" cy="22" r="20" fill="${l.hc}"/>`,
+  fade:`<path d="M14 30c0-14 8-20 18-20s18 6 18 20c-4-6-10-8-18-8s-14 2-18 8z" fill="${l.hc}"/>`,
+  locs:`<path d="M12 34c0-16 9-24 20-24s20 8 20 24v14h-6V32H18v16h-6z" fill="${l.hc}"/>`,
+  braids:`<path d="M13 32c0-14 8-22 19-22s19 8 19 22l2 20h-6l-2-18H20l-2 18h-6z" fill="${l.hc}"/>`,
+  curls:`<g fill="${l.hc}"><circle cx="20" cy="20" r="7"/><circle cx="30" cy="15" r="8"/><circle cx="42" cy="18" r="7"/><circle cx="47" cy="27" r="5"/><circle cx="16" cy="28" r="5"/></g>`,
+  silver:`<path d="M14 32c-2-14 6-22 18-22s20 8 18 22c-2-8-8-12-18-12s-16 4-18 12z" fill="${l.hc}"/>`
+ }[l.hr];
+ const acc={
+  glasses:'<g fill="none" stroke="#20180f" stroke-width="2"><circle cx="25" cy="34" r="5"/><circle cx="39" cy="34" r="5"/><path d="M30 34h4"/></g>',
+  beard:`<path d="M19 38c2 10 8 14 13 14s11-4 13-14c-3 4-8 5-13 5s-10-1-13-5z" fill="${l.hc}"/>`,
+  hoops:'<g fill="none" stroke="#e8a91f" stroke-width="2"><circle cx="17" cy="42" r="4"/><circle cx="47" cy="42" r="4"/></g>',
+  cap:'<path d="M15 24c2-10 9-14 17-14s15 4 17 14z" fill="#cf5a22"/><path d="M42 23h14v3H42z" fill="#cf5a22"/>',
+  headphones:'<path d="M14 34c0-14 8-22 18-22s18 8 18 22" fill="none" stroke="#2c7a72" stroke-width="4"/><rect x="10" y="30" width="7" height="12" rx="3" fill="#2c7a72"/><rect x="47" y="30" width="7" height="12" rx="3" fill="#2c7a72"/>',
+  none:''
+ }[l.acc];
+ const back=['locs','braids','puff','curls'].includes(l.hr)?hair:'';
+ return `<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e9c98a"/>${back}<path d="M18 64c0-10 6-14 14-14s14 4 14 14z" fill="#cf5a22"/><rect x="28" y="44" width="8" height="8" fill="${l.sk}"/><ellipse cx="32" cy="34" rx="14" ry="16" fill="${l.sk}"/>${back?'':hair}<circle cx="26" cy="34" r="1.8" fill="#20180f"/><circle cx="38" cy="34" r="1.8" fill="#20180f"/><path d="M28 42c2.4 1.6 5.6 1.6 8 0" stroke="#20180f" stroke-opacity=".55" stroke-width="1.8" fill="none" stroke-linecap="round"/>${acc}</svg>`;
+}
+/* Miss Odessa, head teller. Afro, turtleneck, reading glasses on a chain. She has seen every budget. */
+const ODESSA=`<svg viewBox="0 0 240 200" role="img" aria-label="Miss Odessa, the head teller, behind her teller window">
+<rect width="240" height="200" fill="#e9c98a"/><rect x="0" y="150" width="240" height="50" fill="#4a2a17"/>
+<g opacity=".35" stroke="#7a4a2a" stroke-width="2"><path d="M20 0v150M60 0v150M180 0v150M220 0v150"/></g>
+<circle cx="200" cy="44" r="22" fill="#cf5a22"/><path d="M200 26v36M182 44h36" stroke="#e8a91f" stroke-width="4"/>
+<circle cx="120" cy="78" r="56" fill="#1d140c"/>
+<path d="M70 200c4-36 24-52 50-52s46 16 50 52z" fill="#2c7a72"/><rect x="104" y="128" width="32" height="26" rx="10" fill="#2c7a72"/>
+<rect x="111" y="116" width="18" height="16" fill="#5e3a26"/><ellipse cx="120" cy="96" rx="30" ry="35" fill="#6b4129"/>
+<path d="M136 72c8 10 10 28 4 40-3 6-8 10-14 13 7-14 12-34 10-53z" fill="#5e3a26" opacity=".5"/>
+<circle cx="108" cy="94" r="3" fill="#1d140c"/><circle cx="132" cy="94" r="3" fill="#1d140c"/>
+<path d="M100 86q8-5 16 0M124 86q8-5 16 0" stroke="#1d140c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M118 100c-1 4-2 6 0 8 2 1 4 1 6 0" stroke="#4a2a17" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M112 115c5 3 11 3 16 0" stroke="#4a2a17" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<g fill="none" stroke="#e8a91f" stroke-width="2"><rect x="99" y="98" width="17" height="10" rx="4"/><rect x="124" y="98" width="17" height="10" rx="4"/><path d="M116 103h8M99 103c-6 8-8 20-4 30M141 103c6 8 8 20 4 30"/></g>
+<circle cx="90" cy="106" r="6" fill="none" stroke="#e8a91f" stroke-width="3"/><circle cx="150" cy="106" r="6" fill="none" stroke="#e8a91f" stroke-width="3"/>
+<rect x="30" y="150" width="180" height="10" fill="#7a4a2a"/><rect x="150" y="136" width="44" height="18" rx="3" fill="#e9f1dc" stroke="#4a2a17" stroke-width="2"/><path d="M156 142h30M156 148h20" stroke="#bcd3a8" stroke-width="2"/></svg>`;
+
+let S=null,timer=null;
+let setup={mode:'solo',size:3,names:['You','Player 2','Player 3','Player 4']};
+const SK='brain-budget-v1';
+function loadStats(){try{return JSON.parse(localStorage.getItem(SK))||{weeks:0,best:0,days:[],clean:0}}catch(e){return {weeks:0,best:0,days:[],clean:0}}}
+function saveStats(s){try{localStorage.setItem(SK,JSON.stringify(s))}catch(e){}}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+function newGame(){
+ const crew=shuffle(CREW.slice()).slice(0,setup.size).map((c,i)=>({...c,i,cap:0,bonus:0,crash:false,rest:false,wx:'',owner:setup.mode==='together'?(setup.names[i]||'').trim().slice(0,14)||('Player '+(i+1)):''}));
+ S={screen:'morning',mode:setup.mode,h:crew,day:0,deck:[],bills:[],ge:3,rs:2,press:0,worth:0,save:0,hist:[],sel:null,tool:null,split:[],log:[],say:'',acct:1000+rnd(9000),paidN:0,missed:0};
+ refill();morning();
+}
+function refill(){S.deck=shuffle(BILLS.map((b,i)=>i))}
+function drawBill(){if(!S.deck.length)refill();const b=BILLS[S.deck.pop()];return {id:Math.random().toString(36).slice(2,8),k:b[0],n:b[1],c:b[2],e:!!b[3],late:false,rs:false,paid:null}}
+function morning(){
+ S.h.forEach(h=>{const w=pick(WX);let c=h.b+w[1]+h.bonus;let note=w[0]+(w[1]?` (${w[1]>0?'+':''}${w[1]})`:'');
+  if(h.bonus)note+=` · rest interest +${h.bonus}`;
+  if(h.crash){c=Math.ceil(c/2);note+=' · overdraft crash, half capacity'}
+  h.cap=Math.max(1,c);h.wx=note;h.bonus=0;h.crash=false;h.rest=false});
+ const carry=S.bills.filter(b=>!b.paid);S.bills=carry;
+ for(let i=0;i<S.h.length*2+(S.day%2);i++)S.bills.push(drawBill());
+ if(!S.bills.some(b=>b.e&&!b.paid))S.bills.push(Object.assign(drawBill(),{k:'body',n:'Take meds',c:1,e:true}));
+ S.sel=null;S.tool=null;S.split=[];
+ S.say=pick(['Morning statement is in. Pick a bill, then pick who pays it.','Look at who has capacity today, not who had it yesterday.','Essentials first. Everything else is negotiable.','You do not have to pay every bill today. You have to keep the house standing.']);
+ S.screen='morning';
+}
+function costFor(b,h){let c=b.c;if(h.s===b.k)c-=1;if(h.w===b.k)c+=1;if(b.late)c+=1;return Math.max(1,c)}
+function pay(b,hs,ge){
+ const c=hs.length===2?Math.min(costFor(b,hs[0]),costFor(b,hs[1])):costFor(b,hs[0]);
+ let cost=ge?Math.max(1,c-1):c;
+ let pts=ge?Math.ceil(b.c/2):b.c;
+ if(hs.length===2){const a=Math.ceil(cost/2),z=cost-a;hs[0].cap-=a;hs[1].cap-=z;pts+=1}
+ else hs[0].cap-=cost;
+ if(ge)S.ge--;
+ b.paid=hs.map(h=>h.i);b.ge=ge;S.worth+=pts;S.paidN++;
+ const who=hs.map(h=>h.n).join(' and ');
+ S.say=hs.length===2?`${who} body doubled "${b.n}". Company makes it lighter. +${pts}.`:ge?`${who} did "${b.n}" good enough. Good enough is a finish line. +${pts}.`:`${who} paid "${b.n}". +${pts}.`;
+ if(hs.some(h=>h.cap<0))S.say+=` Somebody is in overdraft, so tomorrow runs on half.`;
+ S.log.unshift(`${DAYS[S.day]}: ${S.say}`);S.log=S.log.slice(0,6);
+ S.sel=null;S.tool=null;S.split=[];
+}
+function reschedule(b){
+ S.rs--;b.rs=true;b.late=false;S.say=`"${b.n}" moved to tomorrow, no late fee. Rescheduling is a plan.`;
+ S.log.unshift(`${DAYS[S.day]}: ${S.say}`);S.sel=null;S.tool=null;
+}
+function restDay(h){
+ h.rest=!h.rest;S.say=h.rest?`${h.n} is taking a rest day. Their whole balance goes to savings and they wake up with +2 tomorrow.`:`${h.n} is back on the clock today.`;
+ S.sel=null;S.tool=null;
+}
+function closeDay(){
+ let added=0;const notes=[];
+ S.bills.filter(b=>!b.paid).forEach(b=>{
+  if(b.e){added++;b.paid=['missed'];S.missed++;notes.push(`Missed "${b.n}". Pressure +1.`)}
+  else if(b.rs){b.rs=false}
+  else if(b.late){added++;b.paid=['missed'];S.missed++;notes.push(`"${b.n}" piled up past the point of no return. Pressure +1.`)}
+  else b.late=true;
+ });
+ S.h.forEach(h=>{
+  if(h.rest){S.save+=Math.max(0,h.cap);h.bonus=2;return}
+  if(h.cap<0){h.crash=true;return}
+  S.save+=h.cap;if(h.cap>=2)h.bonus=1;
+ });
+ S.press=Math.min(MAXP,S.press+added);S.hist.push(added);
+ S.bills=S.bills.filter(b=>!b.paid);
+ S.closeNotes=notes;
+ if(S.press>=MAXP||S.day===6)return finish();
+ S.day++;morning();
+}
+function score(){return S.worth+S.save-S.press*3}
+function finish(){
+ S.screen='end';S.early=S.press>=MAXP;
+ const st=loadStats();st.weeks++;const d=today();if(!st.days.includes(d))st.days.push(d);st.days=st.days.slice(-400);
+ const sc=score();if(sc>st.best)st.best=sc;if(S.press===0&&!S.early)st.clean++;saveStats(st);
+}
+
+/* ---------- screens ---------- */
+function render(){
+ if(!S||S.screen==='title')return renderTitle();
+ if(S.screen==='morning')return renderMorning();
+ if(S.screen==='end')return renderEnd();
+ renderDay();
+}
+function renderTitle(){
+ const st=loadStats();
+ const names=setup.mode==='together'?`<div class="row"><label>Who's in the house:</label>${Array.from({length:setup.size},(_,i)=>`<input id="nm${i}" aria-label="Player ${i+1} name" value="${esc(setup.names[i])}" maxlength="14">`).join('')}</div>`:'';
+ app.innerHTML=`<div class="stripes"></div><div class="wrap">
+ <div class="ident"><div>
+  <span class="ch"><i>7</i>Community Hour · a public service of WSCU-TV</span>
+  <h1 class="t1"><small>The</small>Brain Budget</h1>
+  <p class="lede">A cooperative game about a household, one week, and capacity that changes every single morning.</p>
+ </div>
+ <div class="teller"><div class="sticker">MEMBER FDIC<br>Feelings Deposit Insurance Corp.</div>${ODESSA}<div class="plate">MISS ODESSA · HEAD TELLER</div></div></div>
+ <div class="book">
+  <h2>Open an account</h2>
+  <div class="modes">
+   <button class="mode" data-m="solo" aria-pressed="${setup.mode==='solo'}"><b>Run the house</b><small>Solo. You steer every housemate's passbook.</small></button>
+   <button class="mode" data-m="together" aria-pressed="${setup.mode==='together'}"><b>Pass the passbook</b><small>Co-op on one device. Each person owns a housemate. Talk it out, tap together.</small></button>
+  </div>
+  <div class="row"><label>Housemates:</label><div class="seg">${[2,3,4].map(n=>`<button data-n="${n}" aria-pressed="${setup.size===n}" aria-label="${n} housemates">${n}</button>`).join('')}</div></div>
+  ${names}
+  <button class="btn o" id="go" style="font-size:18px">Start the week</button>
+  <details><summary>How the budget works (one minute)</summary>
+   <ol>
+    <li>Every morning each housemate gets a <b>capacity balance</b>. The weather moves it up or down. Nobody picks the weather.</li>
+    <li>Bills come in: chores, food, paperwork, body stuff, people stuff. Tap a bill, then tap who pays it.</li>
+    <li>Everybody is <b>good at</b> one kind of bill (costs 1 less) and has one that <b>costs extra</b> (+1).</li>
+    <li><b>Split it</b>: two housemates body double and share the cost. +1 bonus for the company.</li>
+    <li><b>Good enough</b> (3 a week): pay 1 less, earn half. <b>Reschedule</b> (2 a week): move it to tomorrow, no late fee.</li>
+    <li>Unpaid bills go late (+1 cost). A late bill or a missed <b>essential</b> raises the <b>pressure gauge</b>.</li>
+    <li>Leftover capacity goes to savings, and 2 or more left earns +1 tomorrow. A <b>rest day</b> banks it all and earns +2. Going below zero means half capacity tomorrow.</li>
+    <li>Make it to Sunday night. Net worth = bills paid + savings, minus 3 per pressure.</li>
+   </ol>
+  </details>
+  <div class="stats">${st.weeks?`Weeks balanced: ${st.weeks} · Days at the window: ${st.days.length} · Best net worth: ${st.best} · Zero-pressure weeks: ${st.clean}`:'No statements on file yet. Miss Odessa has a fresh passbook with your name on it.'}</div>
+ </div>
+ <p class="pledge">This program was made possible by viewers like you and the Wednesday Night Bid Whist League. A <a href="https://neuroscouts.org">NeuroScouts</a> production.</p>
+ </div><div class="stripes"></div>`;
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{readNames();setup.mode=b.dataset.m;renderTitle();app.querySelector(`[data-m="${setup.mode}"]`).focus()});
+ app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{readNames();setup.size=+b.dataset.n;renderTitle()});
+ app.querySelector('#go').onclick=()=>{readNames();newGame();render();scrollTo(0,0)};
+}
+function readNames(){app.querySelectorAll('.row input').forEach((el,i)=>setup.names[i]=el.value)}
+function daysBar(){return `<div class="days" aria-label="Day ${S.day+1} of 7">${DAYS.map((d,i)=>{const h=S.hist[i];const c=i===S.day&&S.screen!=='end'?'now':h==null?'':h===0?'g':h===1?'y':'r';return `<span class="${c}">${d[0]}${d[1]}</span>`}).join('')}</div>`}
+function gauge(){return `<div class="gauge" aria-label="Pressure ${S.press} of ${MAXP}">Pressure ${Array.from({length:MAXP},(_,i)=>`<i class="${i<S.press?'on':''}"></i>`).join('')}</div>`}
+function renderMorning(){
+ const notes=(S.closeNotes||[]);S.closeNotes=[];
+ app.innerHTML=`<div class="stripes"></div><div class="wrap"><div class="card">
+  <p class="ch" style="color:var(--brl)"><i>7</i>Good morning, house</p>
+  <h2>${DAYL[S.day]} statement</h2>
+  ${notes.length?`<div style="margin:10px 0">${notes.map(n=>`<div class="wx">${esc(n)}</div>`).join('')}</div>`:''}
+  ${S.h.map(h=>`<div class="mrow">${face(h.look,44)}<div><strong>${esc(h.n)}</strong>${h.owner?` <span class="wx">(${esc(h.owner)})</span>`:''}<div class="wx">${esc(h.wx)}</div></div><b>${h.cap}</b></div>`).join('')}
+  <p>${S.bills.filter(b=>b.late).length?`${S.bills.filter(b=>b.late).length} bill${S.bills.filter(b=>b.late).length>1?'s are':' is'} running late. `:''}${S.bills.length} bills on the counter today.</p>
+  <button class="btn o" id="open">Open the window</button>
+ </div></div><div class="stripes"></div>`;
+ const o=app.querySelector('#open');o.onclick=()=>{S.screen='day';render();scrollTo(0,0)};o.focus();
+}
+function renderDay(){
+ const sel=S.bills.find(b=>b.id===S.sel&&!b.paid);
+ const tool=S.tool;
+ const accts=S.h.map(h=>{
+  const picked=tool==='split'&&S.split.includes(h.i);
+  return `<div class="acct ${h.rest?'res':''} ${picked?'pick':''}">${face(h.look,52)}
+   <div><div class="nm">${esc(h.n)}${h.owner?` · ${esc(h.owner)}`:''}<small>${esc(h.a)}</small></div>
+   <div class="tags"><span class="tg" style="background:${TY[h.s][1]}">good at ${TY[h.s][0]}</span><span class="tg" style="background:#fffdf3">${TY[h.w][0]} +1</span></div>
+   <div class="wx">${h.rest?'Rest day. Savings only.':esc(h.wx)}</div>
+   <button class="tool" data-rest="${h.i}" style="color:var(--brn);border-color:var(--brn);margin-top:6px" aria-pressed="${h.rest}">${h.rest?'Back to work':'Rest day'}</button></div>
+   <div class="bal ${h.cap<0?'neg':''}">${h.rest?'zz':h.cap}<small>capacity</small></div></div>`}).join('');
+ const open=S.bills.filter(b=>!b.paid);
+ const bills=open.map(b=>`<button class="bill" data-b="${b.id}" aria-pressed="${S.sel===b.id}" style="border-left-color:${TY[b.k][1]}">
+   <span class="ty" style="background:${TY[b.k][1]}">${tyIcon(b.k)}</span>
+   <span class="bn">${esc(b.n)}${b.e?'<span class="flag e">ESSENTIAL</span>':''}${b.late?'<span class="flag l">LATE +1</span>':''}${b.rs?'<span class="flag r">TOMORROW</span>':''}<small>${TY[b.k][0]} · worth ${b.c}</small></span>
+   <span class="cs">${b.c+(b.late?1:0)}<small>cost</small></span></button>`).join('')||'<p>Counter is clear. Close the books whenever you are ready.</p>';
+ let tray='';
+ if(sel){
+  const avail=S.h.filter(h=>!h.rest);
+  const ge=tool==='ge';
+  if(tool==='split'){
+   tray=`<p>Split "${esc(sel.n)}": pick two housemates to body double.</p><div class="payers">${avail.map(h=>`<button class="payer" data-sp="${h.i}" aria-pressed="${S.split.includes(h.i)}">${esc(h.n)}<small>has ${h.cap}</small></button>`).join('')}</div>`;
+  }else{
+   tray=`<p>Who pays "${esc(sel.n)}"${ge?' (good enough: 1 less, half the worth)':''}?</p><div class="payers">${avail.map(h=>{const c=ge?Math.max(1,costFor(sel,h)-1):costFor(sel,h);const left=h.cap-c;const ok=left>=-2;
+    return `<button class="payer ${left<0?'warn':''}" data-pay="${h.i}" ${ok?'':'disabled'} aria-label="${esc(h.n)} pays ${c}, leaving ${left}">${esc(h.n)} pays ${c}<small>${ok?(left<0?`overdraft to ${left}`:`leaves ${left}`):'too deep in the red'}</small></button>`}).join('')}</div>`;
+  }
+  tray+=`<div class="tools">
+   <button class="tool" id="t-ge" aria-pressed="${tool==='ge'}" ${S.ge?'':'disabled'}>Good enough (${S.ge} left)</button>
+   <button class="tool" id="t-sp" aria-pressed="${tool==='split'}" ${avail.length>1?'':'disabled'}>Split it</button>
+   <button class="tool" id="t-rs" ${S.rs&&!sel.rs?'':'disabled'}>Reschedule (${S.rs} left)</button></div>`;
+  tray=`<div class="tray">${tray}</div>`;
+ }
+ app.innerHTML=`<div class="stripes"></div><div class="wrap">
+ <div class="top"><h2>${DAYL[S.day]}<small>Account #${S.acct} · Soul Capacity Credit Union</small></h2>${daysBar()}${gauge()}</div>
+ <div class="say" role="status" aria-live="polite"><b>MISS ODESSA:</b> ${esc(S.say)}</div>
+ <div class="grid">
+  <div class="panel"><h3>Bills on the counter <small>${open.length} open</small></h3><div class="bills">${bills}</div>${tray}</div>
+  <div class="panel"><h3>Passbooks <small>net worth so far ${S.worth+S.save-S.press*3}</small></h3>${accts}</div>
+ </div>
+ <div class="foot"><button class="btn p" id="quit">Leave the bank</button><button class="btn o" id="close">Close the books for ${DAYL[S.day]}</button></div>
+ <div class="ledger">${S.log.map(l=>`<div>${esc(l)}</div>`).join('')}</div>
+ </div><div class="stripes"></div>`;
+ app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{S.sel=S.sel===b.dataset.b?null:b.dataset.b;S.tool=null;S.split=[];
+  const bl=S.bills.find(x=>x.id===S.sel);if(bl)S.say=bl.e?`"${bl.n}" is essential. Skip it and the pressure goes up.`:`"${bl.n}". Who has room for it today?`;renderDay();
+  const t=app.querySelector('.tray');if(t&&innerWidth<760)t.scrollIntoView({block:'nearest',behavior:'smooth'})});
+ app.querySelectorAll('[data-rest]').forEach(b=>b.onclick=()=>{restDay(S.h[+b.dataset.rest]);renderDay()});
+ app.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{pay(sel,[S.h[+b.dataset.pay]],S.tool==='ge');renderDay()});
+ app.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sp;S.split=S.split.includes(i)?S.split.filter(x=>x!==i):[...S.split,i];
+  if(S.split.length===2){const hs=S.split.map(j=>S.h[j]);const c=Math.min(costFor(sel,hs[0]),costFor(sel,hs[1]));const a=Math.ceil(c/2);
+   if(hs[0].cap-a<-2||hs[1].cap-(c-a)<-2){S.say='That split would put somebody too deep in the red. Try another pair.';S.split=[]}else pay(sel,hs,false)}
+  renderDay()});
+ const g=app.querySelector('#t-ge');if(g)g.onclick=()=>{S.tool=S.tool==='ge'?null:'ge';S.split=[];renderDay()};
+ const sp=app.querySelector('#t-sp');if(sp)sp.onclick=()=>{S.tool=S.tool==='split'?null:'split';S.split=[];renderDay()};
+ const rs=app.querySelector('#t-rs');if(rs)rs.onclick=()=>{reschedule(sel);renderDay()};
+ app.querySelector('#quit').onclick=()=>{S=null;render();scrollTo(0,0)};
+ app.querySelector('#close').onclick=()=>{closeDay();render();scrollTo(0,0)};
+}
+function squares(){return DAYS.map((d,i)=>{const h=S.hist[i];return h==null?'⬜':h===0?'🟩':h===1?'🟨':'🟧'}).join('')}
+function rank(n){return n>=90?'Platinum Passbook':n>=72?'Gold Star Saver':n>=50?'Steady Depositor':'Founding Member (every account starts somewhere)'}
+function renderEnd(){
+ const sc=score(),st=loadStats();
+ const aff=S.early?'The house closed early this week. That is not failure, that is information. Next week, more splits, more rest days, fewer heroes.':S.press===0?'Zero pressure all week. The house did not need more willpower. It needed a budget.':'You made it to Sunday. Some bills waited, and the house still stood. Rest is a strategy.';
+ app.innerHTML=`<div class="stripes"></div><div class="wrap"><div class="card">
+  <p class="ch" style="color:var(--brl)"><i>7</i>End of week statement · Account #${S.acct}</p>
+  <h2>${S.early?'Bank holiday':'Week balanced'}</h2>
+  <span class="stamp ${S.early?'':'g'}">${S.early?'CLOSED EARLY':'POSTED · '+rank(sc).toUpperCase()}</span>
+  <div class="sq" aria-label="Pressure added each day">${squares()}</div>
+  <div class="tot">
+   <span>Bills paid (${S.paidN})</span><b>${S.worth}</b>
+   <span>Savings from rest and leftovers</span><b>${S.save}</b>
+   <span>Pressure (${S.press} × 3)</span><b>−${S.press*3}</b>
+   <span class="sum">Household net worth</span><b class="sum">${sc}</b>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px">${S.h.map(h=>`<span style="display:flex;align-items:center;gap:6px">${face(h.look,36)}${esc(h.n)}</span>`).join('')}</div>
+  <div class="aff">${esc(aff)}</div>
+  <p class="wx">Best net worth: ${st.best} · Weeks balanced: ${st.weeks} · Days at the window: ${st.days.length}</p>
+  <div class="foot" style="justify-content:flex-start"><button class="btn o" id="again">New week</button><button class="btn p" id="share">Copy my results</button><button class="btn p" id="home">Back to the lobby</button><span class="cp" id="cp" role="status"></span></div>
+  <div id="fb"></div>
+ </div></div><div class="stripes"></div>`;
+ app.querySelector('#again').onclick=()=>{newGame();render();scrollTo(0,0)};
+ app.querySelector('#home').onclick=()=>{S=null;render();scrollTo(0,0)};
+ app.querySelector('#share').onclick=async()=>{
+  const txt=`The Brain Budget · Account #${S.acct}\n${squares()}\nNet worth ${sc} · Saved ${S.save} · Pressure ${S.press}\n${rank(sc)}\nRest is a strategy.`;
+  try{await navigator.clipboard.writeText(txt);app.querySelector('#cp').textContent='Copied to the clipboard.'}
+  catch(e){app.querySelector('#fb').innerHTML=`<textarea id="ta" aria-label="Your results to copy">${esc(txt)}</textarea>`;const t=app.querySelector('#ta');t.focus();t.select();app.querySelector('#cp').textContent='Select and copy this one.'}
+ };
+}
+
+/* if the page reloads mid-week, the passbook comes back */
+function start(data){if(data&&data.screen&&data.h)S=data;render()}
+try{window.claude?.hot?.snapshot?.(()=>S?JSON.parse(JSON.stringify(S)):{})}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+<p style="position:relative;margin:0;padding:14px 16px 22px;text-align:center;background:#4c5a1f;color:#fff6dd;font:700 16px/1.6 Karla,Nunito,system-ui,sans-serif"><a href="https://arcade.neuroscouts.org/" style="color:inherit">Back to the Daily Arcade</a> &nbsp; <a href="https://neuroscouts.org" style="color:inherit">Made by NeuroScouts</a></p>
+</body></html>
