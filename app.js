@@ -1,6 +1,6 @@
 {
-// Paste the shop link here once the printable is for sale and the red band appears.
-const PRINTABLE = '';
+// Shop link for the printable. Empty it to hide the red band.
+const PRINTABLE = 'https://neuroscouts.org/products/encyclopedia-of-unreasonable-accommodations?utm_source=encyclopedia&utm_medium=site';
 
 const E = window.ENC, byId = new Map(E.map(e => [e.id, e])), byTitle = new Map(E.map(e => [e.t, e]));
 const $ = id => document.getElementById(id);
