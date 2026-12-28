@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Encyclopedia of Unreasonable Accommodations</title>
+<meta name="claude:search" content="A searchable A to Z encyclopedia of 302 unconventional self-accommodations. Type a problem in plain words, pull a lettered volume off an illustrated bookshelf, or browse by need, then mark entries tried or keeper and write your own. Deep teal wall, colorful book spines, white pages, dyslexia-friendly type.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="302 weird, wonderful, searchable ways to make life fit your actual brain and body. Free, by Alora Young and NeuroScouts.">
+<meta property="og:title" content="The Encyclopedia of Unreasonable Accommodations">
+<meta property="og:description" content="302 searchable ways to make life fit your actual brain and body.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='2' width='22' height='28' rx='3' fill='%23e8452c'/%3E%3Cpath d='M9 7h14M9 25h14' stroke='%23ffc93c' stroke-width='2'/%3E%3Ctext x='16' y='20' text-anchor='middle' font-family='Georgia' font-weight='700' font-size='12' fill='%23fff'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#look">Skip to search</a>
+
+<header class="wall">
+  <nav class="wrap" aria-label="Site">
+    <a href="https://neuroscouts.org">NeuroScouts</a>
+    <a href="https://atlas.neuroscouts.org">All our sites</a>
+    <a href="#mine">My volume</a>
+    <button id="font" type="button" aria-pressed="false">Plain font</button>
+  </nav>
+  <div class="wrap hero">
+    <h1>The Encyclopedia of Unreasonable Accommodations</h1>
+    <p>Somebody, somewhere, told you that what you need is too much. Here are 302 of those things, filed under their real name.</p>
+    <form id="look" role="search">
+      <label for="q">What’s being unreasonable at you today?</label>
+      <div class="bar">
+        <input id="q" type="search" autocomplete="off" placeholder="I can’t get out of bed">
+        <button type="submit">Look it up</button>
+      </div>
+      <div class="tries" id="tries" aria-label="Try one of these"></div>
+    </form>
+  </div>
+  <div class="case">
+    <div class="shelf wrap" id="shelf" role="group" aria-label="Pull a volume, A to Z"></div>
+    <div class="board"></div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap needs" aria-labelledby="nh">
+    <h2 id="nh">Or tell me what’s hard</h2>
+    <div id="needs"></div>
+  </section>
+
+  <section class="wrap" id="results" aria-labelledby="rh">
+    <div class="head">
+      <h2 id="rh" tabindex="-1"></h2>
+      <p id="note" aria-live="polite"></p>
+      <button id="lucky" type="button">Open to a random page</button>
+    </div>
+    <div id="list"></div>
+    <button id="more" type="button" hidden>Turn the page</button>
+  </section>
+
+  <section class="rule">
+    <div class="wrap">
+      <div>
+        <h2>The one rule</h2>
+        <p class="big">Most so-called bad habits are reasonable responses to badly designed environments.</p>
+        <p>When something keeps going wrong, ask whether it is a habit problem or a habitat problem. Then change the room, the tool, or the expectation before you try to change yourself.</p>
+      </div>
+      <div>
+        <h2>What counts</h2>
+        <p>An accommodation is any change to your environment, tools, routine, or expectations that lets your actual body and brain do what they need to do. You do not need a diagnosis, a doctor’s note, or a manager’s signature to accommodate yourself at home.</p>
+        <p>Skip anything that is wrong for you. This is not a rulebook, and it isn’t medical advice either.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="mine" aria-labelledby="mh">
+    <h2 id="mh">My volume</h2>
+    <p>Every entry has two boxes. Check <b>tried</b> when you test it and <b>keeper</b> when it earns a permanent place in your life. Your keepers collect here, next to the ones you invent, because you have almost certainly invented some already.</p>
+    <div class="cols">
+      <div>
+        <h3>Keepers</h3>
+        <ul id="keep"></ul>
+        <p id="count"></p>
+      </div>
+      <form id="own">
+        <h3>Write an entry</h3>
+        <label for="o1">Entry name</label><input id="o1" maxlength="80" required placeholder="The Hallway Sock Station">
+        <label for="o2">What it is</label><textarea id="o2" rows="2" maxlength="400" required></textarea>
+        <label for="o3">Why it works</label><textarea id="o3" rows="2" maxlength="400"></textarea>
+        <label for="o4">Permission line</label><input id="o4" maxlength="160">
+        <button type="submit">File it</button>
+      </form>
+    </div>
+    <div id="ownlist"></div>
+    <div class="tools">
+      <button id="copy" type="button">Copy my volume</button>
+      <button id="print" type="button">Print my volume</button>
+      <span id="said" role="status"></span>
+    </div>
+    <p class="small">All of this stays in this browser on this device. Nobody else can see it, including us.</p>
+  </section>
+
+  <section class="paper" id="paper" hidden>
+    <div class="wrap">
+      <div><h2>Get the paper one</h2>
+      <p>All 302 entries as a printable workbook with real checkboxes, an index by need, and blank cards for the ones you make up. Mostly black ink, because ink is expensive.</p></div>
+      <a class="buy" id="buy" href="#">Get the printable</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><b>Fix the habitat, not the habit.</b><br>By Alora Young, for NeuroScouts.</p>
+    <p><a href="https://neuroscouts.org">Visit the shop</a> <a href="https://atlas.neuroscouts.org">Explore the Atlas</a> <a href="https://habitat.neuroscouts.org">Habitat Hacking</a> <a href="https://access.neuroscouts.org">Ask for accommodations out loud</a></p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>window.NS_SHELF={k:"From the NeuroScouts shop",c:"Get it",v:"--ns-bg:var(--bg);--ns-rule:4px solid var(--red);--ns-ac:var(--link);--ns-kf:700 14px/1.3 var(--body);--ns-hf:var(--head);--ns-hw:400;--ns-cb:var(--card);--ns-cbd:2px solid var(--line);--ns-cr:6px;--ns-ht:translateY(-4px);--ns-hs:0 6px 0 var(--red);--ns-nf:var(--head);--ns-ns:18px;--ns-nw:400;--ns-bf:700 15px/1.2 var(--body);--ns-pb:var(--sun);--ns-pc:#17120e;--ns-pp:3px 10px;--ns-pr:4px",pages:{index:{h:"Pull one more off the shelf",l:"The encyclopedia is free and stays free. These printables go deeper, and every one you buy keeps the free stuff free.",p:[["instructions-for-existing-in-public-while-overstimulated","For when the store is too bright, too loud, and somehow also too full of people."],["burnout-recovery-starter-kit","For the season when everything in Volume L is your whole personality."],["executive-function-bundle","For starting, stopping, switching, and finding your keys."],["communication-decoder-bundle","For asking for what you need, and working out what they meant."]]}}};</script>
+<script src="https://atlas.neuroscouts.org/shelf.js" defer></script>
+</body>
+</html>
