@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intellectual Blind Dates</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="A blind date with a philosopher you have never met. Fall for the ideas first, get the name last.">
+<meta name="claude:search" content="A dating game for ideas. You sit down across from an unfamiliar philosopher hidden behind a menu, get to know them course by course through their strangest ideas, talk back, guess where and when they lived, then see who it was. Keeps a little black book and sets up double dates. Looks like a red 1960s supper club booth. Similar to a philosophy quiz, a dating show or a personals column.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps:wght@400;700&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/700.css">
+<style>
+:root{--red:#b3152f;--deep:#4a0a1e;--night:#2a0612;--pink:#ffc2cc;--paper:#fff0f1;--butter:#ffd76a;--ink:#2a0612;--body:OpenDyslexic,Figtree,sans-serif}
+:root.plain{--body:Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--paper);color-scheme:light;font:16px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3,.sign{font-family:"Oleo Script Swash Caps",Georgia,serif;line-height:1.08;margin:0;font-weight:700}
+h2{font-size:clamp(30px,5vw,44px)}h3{font-size:25px}p{margin:0 0 14px;max-width:66ch}
+button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+.btn{background:var(--butter);color:var(--ink);border:0;border-radius:99px;padding:10px 24px;font-weight:700}
+.btn.alt{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--night)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-block:8px}
+header h1{font-size:clamp(25px,4vw,34px);color:var(--pink);margin-right:auto}
+header button{background:none;border:0;padding:6px 2px;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+#scene{display:block;width:100%;height:clamp(230px,43vw,440px);background:var(--deep)}
+.small #scene{height:clamp(180px,28vw,290px)}
+#menu{transition:transform .7s cubic-bezier(.5,0,.3,1.3);transform-box:fill-box;transform-origin:50% 100%}
+.met #menu{transform:translateY(8px) scaleY(.34)}
+#who{opacity:0;transition:opacity .5s .4s}.met #who{opacity:1}
+#flame{animation:f 1.6s infinite alternate ease-in-out;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes f{to{transform:scale(.86,1.14) skewX(5deg)}}
+</style>
+<header><div class="wrap"><h1>Intellectual Blind Dates</h1>
+<button id="navhost">New date</button><button id="navbook">Little black book</button><button id="font" aria-pressed="false">Plain font</button></div></header>
+<svg id="scene" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A red restaurant booth under a hanging lamp. Someone sits across the table, hidden behind a tall menu.">
+<defs>
+<linearGradient id="g1" x2="0" y2="1"><stop stop-color="#5c0d25"/><stop offset="1" stop-color="#7d1230"/></linearGradient>
+<linearGradient id="g2" x2="0" y2="1"><stop stop-color="#e0304c"/><stop offset="1" stop-color="#a3122c"/></linearGradient>
+<linearGradient id="g3" x2="0" y2="1"><stop stop-color="#ffd76a" stop-opacity=".62"/><stop offset="1" stop-color="#ffd76a" stop-opacity=".06"/></linearGradient>
+<linearGradient id="g4"><stop stop-color="#ffdfe3"/><stop offset=".49" stop-color="#fff0f1"/><stop offset=".5" stop-color="#e9a9b4"/><stop offset="1" stop-color="#ffd3da"/></linearGradient>
+</defs>
+<rect width="1200" height="480" fill="url(#g1)"/>
+<g fill="#ffc2cc" opacity=".13" id="wallp"></g>
+<path d="M150 480V210Q150 140 230 140H970Q1050 140 1050 210V480Z" fill="#7a0c22"/>
+<path d="M165 480V216Q165 152 236 152H964Q1035 152 1035 216V480Z" fill="url(#g2)"/>
+<g stroke="#8a0f27" stroke-width="5" fill="none" id="tufts"></g>
+<path d="M600 92 L330 480H870Z" fill="url(#g3)"/>
+<path d="M600 0V44" stroke="#2a0612" stroke-width="5"/>
+<path d="M520 98Q528 42 600 40Q672 42 680 98Z" fill="#ffd76a"/><path d="M632 45Q672 56 680 98H650Q650 66 632 45Z" fill="#e0a93a"/><ellipse cx="600" cy="98" rx="80" ry="9" fill="#fff3c4"/>
+<!-- the date -->
+<path d="M478 400Q482 292 560 276H640Q718 292 722 400Z" fill="#2a0612"/>
+<ellipse cx="600" cy="224" rx="48" ry="56" fill="#2a0612"/><path d="M518 200Q600 176 682 200Q600 216 518 200Z" fill="#17020a"/><path d="M556 194Q560 140 600 142Q640 140 644 194Z" fill="#17020a"/><path d="M556 186Q600 198 644 186V194Q600 206 556 194Z" fill="#ffc2cc"/>
+<!-- table -->
+<path d="M190 480Q200 372 600 368Q1000 372 1010 480Z" fill="#4a0a1e"/><path d="M205 480Q216 386 600 380Q984 386 995 480Z" fill="#ffe3e6"/>
+<ellipse cx="600" cy="416" rx="200" ry="20" fill="#eab0ba"/>
+<g id="menu"><rect x="486" y="166" width="228" height="246" rx="5" fill="#8a0f27"/><rect x="493" y="172" width="214" height="234" fill="url(#g4)"/><path d="M506 186H588V392H506ZM612 186H694V392H612Z" fill="none" stroke="#b3152f" stroke-width="2.5"/>
+<text x="547" y="312" text-anchor="middle" font-family="Oleo Script Swash Caps,Georgia,serif" font-size="96" fill="#b3152f">?</text><text x="653" y="312" text-anchor="middle" font-family="Oleo Script Swash Caps,Georgia,serif" font-size="96" fill="#b3152f">?</text></g>
+<g id="who"><rect x="420" y="394" width="360" height="62" rx="6" fill="#2a0612"/><text id="whot" x="600" y="434" text-anchor="middle" font-family="Oleo Script Swash Caps,Georgia,serif" font-size="29" fill="#ffd76a"></text></g>
+<g id="glasses"><path d="M352 342Q354 388 382 390Q410 388 412 342Z" fill="#ffd9df" opacity=".85"/><path d="M356 360Q360 388 382 390Q404 388 408 360Z" fill="#b3152f"/><path d="M382 390V432M358 434H406" stroke="#c98a97" stroke-width="5" stroke-linecap="round"/>
+<path d="M788 342Q790 388 818 390Q846 388 848 342Z" fill="#ffd9df" opacity=".85"/><path d="M790 352Q794 388 818 390Q842 388 846 352Z" fill="#b3152f"/><path d="M818 390V432M794 434H842" stroke="#c98a97" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M262 436V398Q262 388 282 388Q302 388 302 398V436Q282 446 262 436Z" fill="#b3152f"/><path d="M290 389Q302 391 302 398V436Q297 441 290 441Z" fill="#7a0c22"/><path id="flame" d="M282 388Q266 370 282 346Q298 370 282 388Z" fill="#ffd76a"/>
+</svg>
+
+<style>
+main{padding-block:clamp(24px,4vw,44px) 60px}
+.moods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:12px;margin:22px 0}
+.moods button{background:var(--deep);border:0;border-radius:10px;padding:14px 16px;text-align:left;line-height:1.4}
+.moods button:hover{background:var(--night)}
+.moods b{display:block;font:700 24px/1.2 "Oleo Script Swash Caps",serif;color:var(--butter)}
+.moods .any{background:var(--butter);color:var(--ink)}.moods .any:hover{background:#ffe498}.moods .any b{color:var(--red)}
+.courses{display:flex;gap:6px;list-style:none;margin:0 0 18px;padding:0}
+.courses li{flex:1;border-top:5px solid var(--deep);padding-top:6px;font-size:13px;line-height:1.3;overflow-wrap:normal}
+.courses .on{border-color:var(--butter);font-weight:700}.courses .done{border-color:var(--pink)}
+.card{background:var(--paper);color:var(--ink);border-radius:10px;padding:clamp(20px,4vw,40px);margin-bottom:20px}
+.card h2,.card h3{color:var(--red)}.card h2{margin-bottom:14px}.card h3{margin:22px 0 8px}
+.say{font-size:clamp(17px,2.2vw,20px)}
+.opts{display:grid;gap:10px;margin:16px 0;max-width:720px}
+.opts button,.pick button{background:#fff;border:2px solid #dc9aa6;border-radius:18px 18px 4px 18px;padding:10px 16px;text-align:left;line-height:1.45}
+.opts button:hover,.pick button:hover{border-color:var(--red)}
+.opts [aria-pressed=true],.pick [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.reply{background:var(--pink);border-radius:18px 18px 18px 4px;padding:14px 18px;max-width:720px;margin:0 0 16px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}.pick button{border-radius:99px}
+textarea,select{width:100%;background:#fff;color:var(--ink);border:2px solid #dc9aa6;border-radius:8px;padding:12px;font-size:16px}
+textarea{min-height:92px;resize:vertical}label{font-weight:700;display:block;margin:14px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.card .btn{background:var(--red);color:#fff}.card .btn.alt{background:none;color:var(--red)}
+.flags{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:20px}
+.flags div{background:var(--pink);border-radius:8px;padding:16px 18px}.flags h3{margin:0 0 6px}
+a{color:inherit;text-underline-offset:3px}
+.fine{font-size:14px;opacity:.9}
+.entry{border-top:2px solid #eab0ba;padding:18px 0}.entry h3{margin:0}.entry p{margin:6px 0}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+footer{background:var(--night);padding-block:28px 40px}footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px 40px}footer h3{color:var(--pink);margin-bottom:8px}
+</style>
+<main class="wrap" id="main" tabindex="-1" style="outline:0"><h2>Your table is ready.</h2><p>Somebody brilliant is already sitting down.</p></main>
+<footer><div class="wrap">
+<div><h3>House rules</h3><p class="fine">Everything your date says is a paraphrase of their real ideas, written for this game. Do not quote these lines as theirs. Go get the real ones from the book. Your book stays in this browser.</p></div>
+<div><h3>Take it further</h3><p class="fine">Fell for a mind and now you want to fight it? Play <a href="https://troop.neuroscouts.org/party/heresy-solo.html">Philosophical Heresy</a>. Need a nudge to do literally anything else tonight? <a href="https://neuroscouts.org/farm">Dopamine Farming, the Practical Pack</a>.</p></div>
+<div><h3>NeuroScouts</h3><p class="fine"><a href="https://arcade.neuroscouts.org/">Back to the Daily Arcade</a>. Made by Alora Young. Decks, kits and workbooks live at <a href="https://neuroscouts.org">neuroscouts.org</a>.</p></div>
+</div></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
